@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Maths Heat">
 <meta name="theme-color" content="#e23b24">
 <script src="config.js"></script>
-<meta name="claude:search" content="A children's maths practice app styled like a chilli heat scale. Pick Mild, Medium or Hot for a ten-question round covering place value, the four operations, fractions, decimals, negative numbers, factors, measures and money problems, answered on a big on-screen keypad. Includes fix-it practice for tricky topics, short illustrated lessons, stars and a progress view.">
+<meta name="claude:search" content="A children's maths practice app styled like a chilli heat scale. Pick Mild, Medium or Hot for a ten-question round covering place value, the four operations, fractions, decimals, negative numbers, factors, measures and money problems, answered on a big on-screen keypad. Includes revision sets worked section by section, fix-it practice for tricky topics, short illustrated lessons, stars and a progress view.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
 <style>
@@ -138,6 +138,13 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .fb.w{background:color-mix(in srgb,var(--bad) 12%,var(--bg));border:2px solid var(--bad)}
 .fb h3{font-size:24px;margin-bottom:4px}
 .paper{font-size:14px;color:var(--mute);margin-top:12px}
+.qfig{display:block;width:100%;max-width:300px;height:auto;margin:12px 0 0;color:var(--ink);font-family:"Baloo 2",sans-serif}
+.qfig.clock{max-width:150px}
+.chips.col{flex-direction:column;align-items:stretch}
+.chip.txt{font-family:Nunito,sans-serif;font-size:17px;text-align:left;padding:10px 14px;line-height:1.3}
+.tipbox{background:var(--soft);border:1px dashed var(--line);border-radius:16px;padding:10px 14px;margin:0 0 12px;font-size:15px}
+.tipbox summary{font-weight:800;cursor:pointer;min-height:28px}
+.tipbox p{margin:6px 0 0}
 </style>
 
 <style>
@@ -276,6 +283,215 @@ quest(L){
   return {q:`${who} buys ${n} notebooks at ${cash(p)} each and a ruler for ${cash(r)}. How much change from ${cash(M)}?`,type:'num',ans:(M-t)/100,money:1,why:`Notebooks: ${n} × ${cash(p)} = ${cash(n*p)}. Add the ruler: ${cash(t)}. Change: ${cash(M)} − ${cash(t)} = ${cash(M-t)}.`}}
 };
 
+/* ---------- revision sets: the home-learning workbook and practice set 2 ---------- */
+const angleFig=(a,lab)=>{const x=150,y=112,r=95,ex=x+r*Math.cos(a*Math.PI/180),ey=y-r*Math.sin(a*Math.PI/180),m=a/2*Math.PI/180,n=(180+a)/2*Math.PI/180;
+  return `<svg class="qfig" viewBox="0 0 300 130" role="img" aria-label="A straight line with a ray: one angle is ${a} degrees"><line x1="20" y1="${y}" x2="280" y2="${y}" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><line x1="${x}" y1="${y}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+  <text x="${(x+48*Math.cos(m)).toFixed(1)}" y="${(y-48*Math.sin(m)+6).toFixed(1)}" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor">${lab||a+'°'}</text><text x="${(x+44*Math.cos(n)).toFixed(1)}" y="${(y-44*Math.sin(n)+8).toFixed(1)}" text-anchor="middle" font-size="24" font-weight="800" fill="var(--red)">?</text></svg>`};
+const clockFig=h=>{const c=70,R=60;let s='';for(let i=1;i<=12;i++){const t=(i*30-90)*Math.PI/180;s+=`<text x="${(c+R*.78*Math.cos(t)).toFixed(1)}" y="${(c+R*.78*Math.sin(t)+5).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">${i}</text>`}
+  const ht=(h%12*30-90)*Math.PI/180;
+  return `<svg class="qfig clock" viewBox="0 0 140 140" role="img" aria-label="A clock showing ${h} o'clock"><circle cx="${c}" cy="${c}" r="${R+4}" fill="var(--bg)" stroke="currentColor" stroke-width="4"/>${s}
+  <line x1="${c}" y1="${c}" x2="${c}" y2="${c-R*.72}" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><line x1="${c}" y1="${c}" x2="${(c+R*.5*Math.cos(ht)).toFixed(1)}" y2="${(c+R*.5*Math.sin(ht)).toFixed(1)}" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><circle cx="${c}" cy="${c}" r="4" fill="currentColor"/></svg>`};
+const rng=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+const N=(q,ans,why,o={})=>({q,type:'num',ans,why,...o});
+const FR=(q,n,d,why,o={})=>({q,type:'frac',ans:[n,d],why,...o});
+const CH=(q,opts,ans,why,o={})=>({q,type:'choice',opts,ans,why,...o});
+const SEL=(q,opts,ans,why,o={})=>({q,type:'select',opts,ans,why,...o});
+
+const SETS=[
+{id:'wb',name:'Maths workbook',sub:'The 10 sections of your home-learning workbook',sections:[
+ {t:'Place value and negative numbers',k:'pv',tip:'Use a number line to count back past zero. −5 − 1 = −6. 3 less than −6 is −9. In 75,096 the 5 is worth 5,000.',qs:[
+  N('400,000 + 60,000 + 8 =',460008,'Put each part in its column: 460,008.'),
+  N('−4 − 3 =',-7,'Start at −4 and count 3 to the left: −7.',{k:'neg'}),
+  N('What is 5 less than −2?',-7,'Count back 5 from −2: −7.',{k:'neg'}),
+  N('−8 + 11 =',3,'Start at −8 and count 11 to the right: 8 steps gets you to 0, then 3 more is 3.',{k:'neg'}),
+  N('What is the value of the digit 7 in 372,105?',70000,'The 7 is in the ten thousands column, so it is worth 70,000.'),
+  N('Fill the gap. The jumps are all the same size: −7, −3, ☐, 5',1,'The jumps are +4: −7, −3, 1, 5.',{k:'neg'}),
+  N('At midnight, the temperature was <b>−6°C</b>. By noon, it had risen by <b>9 degrees</b>. What was the temperature at noon?',3,'−6 + 9 = 3°C.',{k:'neg',unit:'°C'})]},
+ {t:'Adding and subtracting',k:'add',tip:'Line the digits up in columns. When subtracting across a zero, exchange from the next column along. Check by adding back: 3,546 + 2,457 = 6,003. Adding 99,999? Add 100,000, then take away 1.',qs:[
+  N('45,318 + 28,746 =',74064,'Column addition, carrying into the next column: 74,064.'),
+  N('52,607 + 99,999 =',152606,'Add 100,000 to get 152,607, then take away 1: 152,606.'),
+  N('8,402 − 3,758 =',4644,'Exchange across the zero. Check: 4,644 + 3,758 = 8,402.'),
+  N('20,315 − 8,679 =',11636,'Check by adding back: 11,636 + 8,679 = 20,315.'),
+  N('1,004 − 786 =',218,'Check: 218 + 786 = 1,004.'),
+  N('10,050 − 4,872 =',5178,'Check: 5,178 + 4,872 = 10,050.'),
+  N('A theatre has <b>450</b> seats. On Friday, <b>318</b> tickets were sold. On Saturday, <b>296</b> tickets were sold. How many seats were <b>unsold</b> altogether over the two nights?',286,'Friday: 450 − 318 = 132 unsold. Saturday: 450 − 296 = 154 unsold. 132 + 154 = 286.'),
+  N('A baker made <b>1,264</b> rolls and <b>1,738</b> buns. She sold <b>925</b> to cafés and <b>1,480</b> to shops. How many were left over?',597,'Made: 1,264 + 1,738 = 3,002. Sold: 925 + 1,480 = 2,405. Left: 3,002 − 2,405 = 597.')]},
+ {t:'Multiplying and dividing',k:'mul',tip:'Long multiplication: multiply by the ones, then by the tens (don\'t forget the zero placeholder), then add: 36 × 24 = 144 + 720 = 864. Short division: 2,436 ÷ 4 → 4 into 24 = 6, 4 into 3 = 0 r3, 4 into 36 = 9 → 609.',qs:[
+  N('46 × 23 =',1058,'46 × 3 = 138 and 46 × 20 = 920. 138 + 920 = 1,058.'),
+  N('58 × 37 =',2146,'58 × 7 = 406 and 58 × 30 = 1,740. 406 + 1,740 = 2,146.'),
+  N('2,354 × 43 =',101222,'2,354 × 3 = 7,062 and 2,354 × 40 = 94,160. 7,062 + 94,160 = 101,222.'),
+  N('1,935 ÷ 5 =',387,'Check: 387 × 5 = 1,935.',{k:'div'}),
+  N('4,272 ÷ 8 =',534,'Check: 534 × 8 = 4,272.',{k:'div'}),
+  N('2,754 ÷ 6 =',459,'Check: 459 × 6 = 2,754.',{k:'div'}),
+  N('36,270 ÷ ☐ = 3,627',10,'Dividing by 10 moves each digit one place: 36,270 ÷ 10 = 3,627.',{k:'div'}),
+  {q:'When <b>59</b> is divided by a number, the remainder is <b>3</b>. Tap <b>two</b> different numbers that work.',type:'pick',need:2,opts:rng(2,16),ans:[4,7,8,14],k:'div',why:'59 − 3 = 56, so the number must divide 56 exactly and be bigger than 3: 4, 7, 8, 14 (also 28 and 56).'}]},
+ {t:'Square and cube numbers',k:'facts',tip:'A small ² means multiply the number by itself; a small ³ means multiply it by itself three times. 6² = 6 × 6 = 36 (not 6 × 2!). 4³ = 4 × 4 × 4 = 64. 10³ = 1,000.',qs:[
+  N('5² =',25,'5 × 5 = 25.'),
+  N('3² + 7 =',16,'3 × 3 = 9, then 9 + 7 = 16.'),
+  N('2³ =',8,'2 × 2 × 2 = 8.'),
+  N('10³ − 4² =',984,'10³ = 1,000 and 4² = 16. 1,000 − 16 = 984.'),
+  N('9² − ☐ = 50',31,'9² = 81. 81 − 31 = 50.'),
+  N('6² + 3³ =',63,'6² = 36 and 3³ = 27. 36 + 27 = 63.'),
+  N('Sam thinks of a whole number. When he multiplies it <b>by itself</b>, the answer is <b>less than 50</b>. When he multiplies it <b>by 8</b>, the answer is <b>greater than 50</b>. What is Sam\'s number?',7,'7 × 7 = 49 (less than 50) and 7 × 8 = 56 (more than 50). 8 × 8 = 64 is too big and 6 × 8 = 48 is too small.')]},
+ {t:'Multiples, factors and primes',k:'facts',tip:'Multiples are in a number\'s times table. Factors divide into it exactly. A composite number has more than two factors. Factors of 12: 1, 2, 3, 4, 6, 12. Factors of 18: 1, 2, 3, 6, 9, 18. The highest common factor (HCF) is 6.',qs:[
+  SEL('Tap the first <b>six</b> multiples of 12.',[12,18,24,30,36,42,48,54,60,66,72,84],[12,24,36,48,60,72],'12 × 1 to 12 × 6: 12, 24, 36, 48, 60, 72.'),
+  SEL('Tap the multiples of <b>15</b>.',[45,50,75,105,115,150],[45,75,105,150],'45 = 15 × 3, 75 = 15 × 5, 105 = 15 × 7, 150 = 15 × 10. 50 and 115 are not in the 15 times table.'),
+  SEL('Tap <b>all</b> the factors of 24.',rng(1,24),[1,2,3,4,6,8,12,24],'Factor pairs: 1 × 24, 2 × 12, 3 × 8, 4 × 6.'),
+  N('What is the HCF of 16 and 40?',8,'Factors of 16: 1, 2, 4, 8, 16. Factors of 40: 1, 2, 4, 5, 8, 10, 20, 40. The biggest in both is 8.'),
+  N('What is the HCF of 27 and 45?',9,'Factors of 27: 1, 3, 9, 27. Factors of 45: 1, 3, 5, 9, 15, 45. The biggest in both is 9.'),
+  CH('Tap the <b>composite</b> number.',['7','11','15','13'],2,'15 = 3 × 5, so it has more than two factors. 7, 11 and 13 are prime.'),
+  SEL('Tap the <b>two</b> numbers that have 2, 3 and 5 as factors.',[20,30,45,60,75],[30,60],'They must be multiples of 2 × 3 × 5 = 30: 30 and 60.')]},
+ {t:'Equivalent fractions',k:'frac',tip:'Multiply (or divide) the top and bottom by the same number: 3/4 = 15/20 (both × 5). To add, make the denominators the same first: 1/3 + 2/9 = 3/9 + 2/9 = 5/9.',qs:[
+  N(`${F(3,5)} = ${F('?',40)}`,24,'5 × 8 = 40, so 3 × 8 = 24.'),
+  N(`${F(4,9)} = ${F('?',72)}`,32,'9 × 8 = 72, so 4 × 8 = 32.'),
+  FR(`${F(3,10)} + ${F(1,2)}`,4,5,'1/2 = 5/10, so 3/10 + 5/10 = 8/10 = 4/5.'),
+  FR(`${F(5,8)} + ${F(1,4)}`,7,8,'1/4 = 2/8, so 5/8 + 2/8 = 7/8.'),
+  FR(`${F(7,12)} + ${F(1,3)}`,11,12,'1/3 = 4/12, so 7/12 + 4/12 = 11/12.'),
+  FR(`1${F(1,5)} − ${F(3,5)}`,3,5,'1 1/5 = 6/5. 6/5 − 3/5 = 3/5.'),
+  {q:`Write a fraction that fits in the gap: ${F(11,20)} &lt; ☐ &lt; ${F(15,20)}`,type:'fracrange',lo:[11,20],hi:[15,20],ans:[13,20],why:'Any fraction between them works: 12/20, 13/20 or 14/20 (or equivalents like 3/5 or 7/10).'},
+  CH(`Which is bigger, ${F(2,3)} or ${F(5,8)}?`,['2/3','5/8','They are the same'],0,'Make the bottoms the same: 2/3 = 16/24 and 5/8 = 15/24. 16/24 is bigger, so 2/3 is bigger.')]},
+ {t:'Fractions of amounts and percentages',k:'frac',tip:'To find a fraction of an amount, divide by the bottom, then multiply by the top: 3/5 of 40 → 40 ÷ 5 = 8 → 8 × 3 = 24. Percentages are out of 100: 9/20 = 45/100 = 45%. 1½ × 40 = 40 + 20 = 60.',qs:[
+  N(`${F(1,5)} of 60 =`,12,'60 ÷ 5 = 12.'),
+  N(`${F(3,10)} of 70 =`,21,'70 ÷ 10 = 7, then 7 × 3 = 21.'),
+  N(`${F(3,4)} of 120 =`,90,'120 ÷ 4 = 30, then 30 × 3 = 90.'),
+  N(`${F(5,8)} of 400 =`,250,'400 ÷ 8 = 50, then 50 × 5 = 250.'),
+  N(`${F(2,7)} of 1,400 =`,400,'1,400 ÷ 7 = 200, then 200 × 2 = 400.'),
+  N(`${F(3,5)} of 2,500 =`,1500,'2,500 ÷ 5 = 500, then 500 × 3 = 1,500.'),
+  N(`${F(7,20)} = ?%`,35,'× 5 top and bottom: 35/100 = 35%.',{unit:'%'}),
+  N(`${F(18,25)} = ?%`,72,'× 4 top and bottom: 72/100 = 72%.',{unit:'%'}),
+  N(`1${F(1,2)} × 40 =`,60,'1 × 40 = 40, and ½ × 40 = 20. 40 + 20 = 60.')]},
+ {t:'Decimals and rounding',k:'dec',tip:'Dividing by 100 moves the digits two places to the right: 53 ÷ 100 = 0.53. When rounding, look at the next digit along: 5 or more, round up. 246.38 → nearest whole number 246, nearest 10 250, nearest 100 200.',qs:[
+  N('67 ÷ 100 =',0.67,'Two places to the right: 0.67.'),
+  N('☐ ÷ 100 = 4.5',450,'Work backwards: 4.5 × 100 = 450.'),
+  N('2 + ☐ + 1.35 = 5.85',2.5,'5.85 − 2 − 1.35 = 2.5.'),
+  N('Round <b>263.71</b> to the nearest 100.',300,'Look at the tens digit (6): 5 or more, so round up to 300.'),
+  N('Round <b>263.71</b> to the nearest whole number.',264,'Look at the tenths digit (7): 5 or more, so round up to 264.'),
+  N('3 × 0.4 = 6 × ☐',0.2,'3 × 0.4 = 1.2. 1.2 ÷ 6 = 0.2.'),
+  SEL('Leo rounds a number to the nearest whole number. The answer is <b>7</b>. Tap <b>all</b> the numbers it could have been.',[6.4,6.5,7.49,7.5,6.92,8.1],[6.5,6.92,7.49],'From 6.5 up to just below 7.5 rounds to 7. 7.5 rounds up to 8 and 6.4 rounds down to 6.')]},
+ {t:'Time and measures',k:'meas',tip:'60 minutes = 1 hour · 100 cm = 1 m · 1,000 g = 1 kg · 1,000 m = 1 km · 1,000 ml = 1 litre. For time, count on or back in steps: 2 h 10 min − 40 min → 2 h 10 min − 10 min = 2 h, then − 30 min = 1 h 30 min.',qs:[
+  CH('Twenty-five minutes ago, it was quarter to four. What time is it now?',['Twenty past three','Ten past four','Quarter past four','Twenty to five'],1,'Quarter to four is 3:45. 15 minutes takes you to 4:00, then 10 more is 4:10: ten past four.'),
+  N('3 m 45 cm = ? cm',345,'3 m = 300 cm, plus 45 cm = 345 cm.',{unit:'cm'}),
+  CH('A train leaves at 13:45. The journey takes 1 hour 35 minutes. When does it arrive?',['14:80','15:20','15:30','14:20'],1,'13:45 + 1 hour = 14:45. Then 15 minutes to 15:00 and 20 more: 15:20.'),
+  N('A film is <b>1 hour 50 minutes</b> long. Ella stopped watching when it still had <b>35 minutes</b> left. How many <b>minutes</b> of the film did she watch?',75,'1 hour 50 minutes = 110 minutes. 110 − 35 = 75 minutes, which is 1 hour 15 minutes.',{unit:'min'}),
+  N('Jack bought <b>6 m</b> of rope. He has <b>180 cm</b> left over. How many <b>metres</b> did he use?',4.2,'180 cm = 1.8 m. 6 − 1.8 = 4.2 m.',{unit:'m'}),
+  CH('Tap the pair that are the <b>same</b>.',['0.5 km and 50 m','2.5 kg and 2,500 g','30 cm and 3 m','1.2 l and 120 ml'],1,'2.5 kg × 1,000 = 2,500 g. (0.5 km = 500 m, 3 m = 300 cm, 1.2 l = 1,200 ml.)'),
+  N('Ben has <b>5.6 kg</b> of sand. Each bucket holds <b>0.7 kg</b>. How many buckets can he fill?',8,'Think 56 ÷ 7 = 8.')]},
+ {t:'Angles, perimeter and area',k:'meas',tip:'Angles on a straight line add up to 180°. A full turn is 360°. On a clock, each number is 30° apart, and the minute hand turns 6° every minute. Rectangle: area = length × width; perimeter = the distance all the way round.',qs:[
+  N('Find the missing angle.',68,'Angles on a straight line add up to 180°: 180 − 112 = 68°.',{unit:'°',fig:angleFig(112)}),
+  N('Find the missing angle.',133,'180 − 47 = 133°.',{unit:'°',fig:angleFig(47)}),
+  N('How many degrees does the minute hand turn in <b>20 minutes</b>?',120,'6° every minute: 20 × 6 = 120°.',{unit:'°'}),
+  N('This clock shows <b>3 o\'clock</b>. What is the angle between the hands?',90,'3 numbers apart × 30° = 90°.',{unit:'°',fig:clockFig(3)}),
+  N('This clock shows <b>5 o\'clock</b>. What is the <b>obtuse</b> angle between the hands?',150,'5 numbers apart × 30° = 150°.',{unit:'°',fig:clockFig(5)}),
+  N('Find the <b>perimeter</b> of a rectangle 8 cm long and 5 cm wide.',26,'8 + 5 + 8 + 5 = 26 cm.',{unit:'cm'}),
+  N('Find the <b>area</b> of a rectangle 9 cm long and 6 cm wide.',54,'9 × 6 = 54 cm².',{unit:'cm²'}),
+  CH('Which rug has the <b>largest</b> area? A is 4 m × 6 m, B is 5 m × 5 m, C is 3 m × 7 m, D is 2 m × 11 m.',['Rug A','Rug B','Rug C','Rug D'],1,'A = 24 m², B = 25 m², C = 21 m², D = 22 m². B is largest.')]}
+]},
+{id:'s2',name:'Practice set 2',sub:'The new homework set: the same 10 topics with new numbers',sections:[
+ {t:'Place value and negative numbers',k:'pv',tip:'Count back past zero on a number line: −4 − 3 = −7. In 75,096 the 5 is worth 5,000.',qs:[
+  N('300,000 + 7,000 + 40 =',307040,'Each part in its column: 307,040.'),
+  N('−6 − 5 =',-11,'Start at −6 and count 5 to the left: −11.',{k:'neg'}),
+  N('What is 8 less than 3?',-5,'Count back 8 from 3: three steps gets you to 0, five more is −5.',{k:'neg'}),
+  N('−9 + 14 =',5,'Start at −9 and count 14 to the right: 5.',{k:'neg'}),
+  N('What is the value of the digit 6 in 846,203?',6000,'The 6 is in the thousands column: 6,000.'),
+  N('Fill the gap. The jumps are all the same size: −11, −6, ☐, 4',-1,'The jumps are +5: −11, −6, −1, 4.',{k:'neg'}),
+  N('At 6 am the temperature was <b>−4°C</b>. By midday it had risen by <b>11 degrees</b>. What was the temperature at midday?',7,'−4 + 11 = 7°C.',{k:'neg',unit:'°C'}),
+  CH('Which is 2,050,306 in words?',['two million, five hundred thousand, three hundred and six','two million, fifty thousand, three hundred and six','two hundred and five thousand, three hundred and six','two million, fifty thousand, thirty-six'],1,'2 millions, 050 thousands, 306: two million, fifty thousand, three hundred and six.')]},
+ {t:'Adding and subtracting',k:'add',tip:'Line the digits up in columns. When subtracting across zeros, exchange from the next column along. Check by adding back.',qs:[
+  N('36,457 + 28,694 =',65151,'Check: 65,151 − 28,694 = 36,457.'),
+  N('74,318 + 99,999 =',174317,'Add 100,000 to get 174,318, then take away 1: 174,317.'),
+  N('9,205 − 4,678 =',4527,'Check: 4,527 + 4,678 = 9,205.'),
+  N('40,000 − 13,642 =',26358,'Exchange all the way along. Check: 26,358 + 13,642 = 40,000.'),
+  N('2,003 − 857 =',1146,'Check: 1,146 + 857 = 2,003.'),
+  N('5,280 + ☐ = 12,000',6720,'12,000 − 5,280 = 6,720.'),
+  N('A school raised <b>B$3,465</b> at its fun fair and <b>B$2,879</b> at a sponsored walk. How much did it raise altogether?',6344,'3,465 + 2,879 = 6,344.',{money:1}),
+  N('A school raised <b>B$3,465</b> at its fun fair and <b>B$2,879</b> at a sponsored walk. How much <b>more</b> did it raise at the fun fair?',586,'3,465 − 2,879 = 586.',{money:1})]},
+ {t:'Multiplying and dividing',k:'mul',tip:'Long multiplication: multiply by the ones, then by the tens (don\'t forget the zero placeholder), then add: 36 × 24 = 144 + 720 = 864. Short division: 2,436 ÷ 4 = 609.',qs:[
+  N('57 × 24 =',1368,'57 × 4 = 228 and 57 × 20 = 1,140. 228 + 1,140 = 1,368.'),
+  N('63 × 48 =',3024,'63 × 8 = 504 and 63 × 40 = 2,520. 504 + 2,520 = 3,024.'),
+  N('3,146 × 7 =',22022,'3,000 × 7 = 21,000 and 146 × 7 = 1,022. Total 22,022.'),
+  N('2,184 ÷ 6 =',364,'Check: 364 × 6 = 2,184.',{k:'div'}),
+  N('5,616 ÷ 8 =',702,'Check: 702 × 8 = 5,616.',{k:'div'}),
+  N('4,935 ÷ 7 =',705,'Check: 705 × 7 = 4,935.',{k:'div'}),
+  N('48,960 ÷ ☐ = 4,896',10,'Each digit moved one place: ÷ 10.',{k:'div'}),
+  {q:'When <b>47</b> is divided by a number, the remainder is <b>2</b>. Tap <b>two</b> different numbers that work.',type:'pick',need:2,opts:rng(2,16),ans:[3,5,9,15],k:'div',why:'47 − 2 = 45, so the number must divide 45 exactly and be bigger than 2: 3, 5, 9, 15 (also 45).'},
+  N('A bus holds 52 people. How many buses are needed to take 470 people on a trip?',10,'470 ÷ 52 = 9 remainder 2. Nine buses leave 2 people behind, so 10 buses.',{k:'div'})]},
+ {t:'Square and cube numbers',k:'facts',tip:'A small ² means multiply the number by itself: 6² = 36 (not 6 × 2). A small ³ means multiply it by itself three times: 5³ = 5 × 5 × 5 = 125.',qs:[
+  N('7² =',49,'7 × 7 = 49.'),
+  N('4³ + 6 =',70,'4 × 4 × 4 = 64, then + 6 = 70.'),
+  N('3³ =',27,'3 × 3 × 3 = 27.'),
+  N('12² − 5² =',119,'144 − 25 = 119.'),
+  N('6² + ☐ = 100',64,'6² = 36. 100 − 36 = 64.'),
+  N('2³ × 5² =',200,'8 × 25 = 200.'),
+  SEL('Tap the square numbers between 50 and 100.',[49,56,64,72,81,90,100],[64,81],'8² = 64 and 9² = 81. 49 and 100 are square numbers but not between 50 and 100.'),
+  N('Sam thinks of a whole number. When he multiplies it <b>by itself</b>, the answer is <b>less than 80</b>. When he multiplies it <b>by 9</b>, the answer is <b>greater than 70</b>. What is Sam\'s number?',8,'8 × 8 = 64 (less than 80) and 8 × 9 = 72 (more than 70). 9 × 9 = 81 is too big and 7 × 9 = 63 is too small.')]},
+ {t:'Multiples, factors and primes',k:'facts',tip:'Multiples are in a number\'s times table. Factors divide into it exactly. A prime number has exactly two factors: 1 and itself. The HCF is the biggest factor two numbers share.',qs:[
+  SEL('Tap the first <b>six</b> multiples of 9.',[9,12,18,24,27,30,36,40,45,48,54,63],[9,18,27,36,45,54],'9 × 1 to 9 × 6: 9, 18, 27, 36, 45, 54.'),
+  SEL('Tap the multiples of 12.',[32,48,66,84,96,102],[48,84,96],'48 = 12 × 4, 84 = 12 × 7, 96 = 12 × 8.'),
+  SEL('Tap <b>all</b> the factors of 36.',rng(1,36),[1,2,3,4,6,9,12,18,36],'Factor pairs: 1 × 36, 2 × 18, 3 × 12, 4 × 9, 6 × 6.'),
+  N('What is the HCF of 18 and 30?',6,'Factors of 18: 1, 2, 3, 6, 9, 18. Factors of 30: 1, 2, 3, 5, 6, 10, 15, 30. Biggest in both: 6.'),
+  N('What is the HCF of 24 and 40?',8,'Factors of 24: 1, 2, 3, 4, 6, 8, 12, 24. Factors of 40: 1, 2, 4, 5, 8, 10, 20, 40. Biggest in both: 8.'),
+  SEL('Tap the prime numbers.',[21,23,27,29,33,37],[23,29,37],'21 = 3 × 7, 27 = 3 × 9, 33 = 3 × 11. The others only divide by 1 and themselves.'),
+  SEL('Tap the <b>two</b> numbers that have 2, 3 and 4 as factors.',[18,24,30,36,40],[24,36],'They must be multiples of 12: 24 and 36.'),
+  N('What is the smallest number that is a multiple of both 6 and 8?',24,'Multiples of 6: 6, 12, 18, 24… Multiples of 8: 8, 16, 24… The first in both is 24.')]},
+ {t:'Equivalent fractions',k:'frac',tip:'Multiply (or divide) the top and bottom by the same number: 3/4 = 15/20. To add or subtract, make the denominators the same first: 1/3 + 2/9 = 3/9 + 2/9 = 5/9.',qs:[
+  N(`${F(2,3)} = ${F('?',24)}`,16,'3 × 8 = 24, so 2 × 8 = 16.'),
+  N(`${F(5,6)} = ${F(35,'?')}`,42,'5 × 7 = 35, so 6 × 7 = 42.'),
+  FR(`Write ${F(18,24)} in its simplest form.`,3,4,'Divide top and bottom by 6: 3/4.',{simp:1}),
+  FR(`${F(1,4)} + ${F(3,8)}`,5,8,'1/4 = 2/8, so 2/8 + 3/8 = 5/8.'),
+  FR(`${F(2,3)} + ${F(1,5)}`,13,15,'Fifteenths: 10/15 + 3/15 = 13/15.'),
+  FR(`${F(5,6)} − ${F(1,4)}`,7,12,'Twelfths: 10/12 − 3/12 = 7/12.'),
+  FR(`2${F(1,3)} − ${F(3,4)}`,19,12,'2 1/3 = 28/12 and 3/4 = 9/12. 28/12 − 9/12 = 19/12 = 1 7/12.',{hint:'You can answer with a top-heavy fraction.'}),
+  {q:`Write a fraction that fits in the gap: ${F(3,8)} &lt; ☐ &lt; ${F(1,2)}`,type:'fracrange',lo:[3,8],hi:[1,2],ans:[7,16],why:'Any fraction between them works, for example 7/16, 2/5 or 4/9.'},
+  CH(`Which is bigger, ${F(3,4)} or ${F(5,7)}?`,['3/4','5/7','They are the same'],0,'Make the bottoms the same: 3/4 = 21/28 and 5/7 = 20/28. 3/4 is bigger.'),
+  {q:'Put these in order, <u>smallest first</u>.',type:'order',opts:[2/3,5/8,7/12],lab:['2/3','5/8','7/12'],ans:[7/12,5/8,2/3],why:'In twenty-fourths: 2/3 = 16/24, 5/8 = 15/24, 7/12 = 14/24. So 7/12, 5/8, 2/3.'}]},
+ {t:'Fractions of amounts and percentages',k:'frac',tip:'To find a fraction of an amount, divide by the bottom, then multiply by the top: 3/5 of 40 → 40 ÷ 5 = 8 → 8 × 3 = 24. Percentages are out of 100: 10% is ÷ 10, 5% is half of 10%.',qs:[
+  N(`${F(1,6)} of 54 =`,9,'54 ÷ 6 = 9.'),
+  N(`${F(3,8)} of 64 =`,24,'64 ÷ 8 = 8, then 8 × 3 = 24.'),
+  N(`${F(4,5)} of 150 =`,120,'150 ÷ 5 = 30, then 30 × 4 = 120.'),
+  N(`${F(5,9)} of 360 =`,200,'360 ÷ 9 = 40, then 40 × 5 = 200.'),
+  N(`${F(3,7)} of 2,100 =`,900,'2,100 ÷ 7 = 300, then 300 × 3 = 900.'),
+  N(`${F(11,20)} = ?%`,55,'× 5 top and bottom: 55/100 = 55%.',{unit:'%'}),
+  N(`${F(9,25)} = ?%`,36,'× 4 top and bottom: 36/100 = 36%.',{unit:'%'}),
+  N('25% of 360 =',90,'25% is a quarter: 360 ÷ 4 = 90.'),
+  N('15% of 80 =',12,'10% = 8 and 5% = 4. 8 + 4 = 12.'),
+  N(`2${F(1,4)} × 40 =`,90,'2 × 40 = 80 and ¼ × 40 = 10. 80 + 10 = 90.'),
+  N('A pair of shoes costs <b>B$60</b>. In a sale, everything is <b>20% off</b>. What is the sale price?',48,'10% of 60 = 6, so 20% = 12. 60 − 12 = B$48.',{money:1,k:'quest'})]},
+ {t:'Decimals and rounding',k:'dec',tip:'Dividing by 100 moves the digits two places to the right: 53 ÷ 100 = 0.53. When rounding, look at the next digit along: 5 or more, round up.',qs:[
+  N('84 ÷ 100 =',0.84,'Two places to the right: 0.84.'),
+  N('☐ ÷ 100 = 3.7',370,'Work backwards: 3.7 × 100 = 370.'),
+  N('0.36 × 1,000 =',360,'Three places to the left: 360.'),
+  N('6.4 − 2.75 =',3.65,'Write 6.4 as 6.40 and line up the points: 6.40 − 2.75 = 3.65.'),
+  N('3 + ☐ + 2.48 = 7.2',1.72,'7.2 − 3 − 2.48 = 1.72.'),
+  N('Round <b>548.36</b> to the nearest 10.',550,'Look at the ones digit (8): round up to 550.'),
+  N('Round <b>548.36</b> to the nearest whole number.',548,'Look at the tenths digit (3): less than 5, so 548.'),
+  N('Round <b>3.847</b> to one decimal place.',3.8,'Look at the hundredths digit (4): less than 5, so 3.8.'),
+  N('4 × 0.7 = 2 × ☐',1.4,'4 × 0.7 = 2.8. 2.8 ÷ 2 = 1.4.'),
+  {q:'Put these in order, <u>smallest first</u>.',type:'order',opts:[0.6,0.56,0.065,0.605],ans:[0.065,0.56,0.6,0.605],why:'Give them all three decimal places: 0.065, 0.560, 0.600, 0.605.'},
+  SEL('Mia rounds a number to the nearest whole number. The answer is <b>12</b>. Tap <b>all</b> the numbers it could have been.',[11.4,11.5,12.49,12.5,11.96,12.05],[11.5,11.96,12.05,12.49],'From 11.5 up to just below 12.5 rounds to 12.')]},
+ {t:'Time and measures',k:'meas',tip:'60 minutes = 1 hour · 100 cm = 1 m · 1,000 g = 1 kg · 1,000 m = 1 km · 1,000 ml = 1 litre · 5 miles ≈ 8 km.',qs:[
+  CH('Which is twenty past seven in the evening on the 24-hour clock?',['07:20','17:20','19:20','20:07'],2,'Evening hours add 12: 7 + 12 = 19, so 19:20.'),
+  N('How many minutes are there in 3¼ hours?',195,'3 × 60 = 180, plus 15 = 195 minutes.',{unit:'min'}),
+  N('4 m 8 cm = ? cm',408,'4 m = 400 cm, plus 8 cm = 408 cm.',{unit:'cm'}),
+  CH('A train leaves at 14:35. The journey takes 2 hours 40 minutes. When does it arrive?',['16:75','17:15','17:05','16:15'],1,'14:35 + 2 hours = 16:35. Then 25 minutes to 17:00 and 15 more: 17:15.'),
+  N('A film is 1 hour 45 minutes long. Adam has watched 68 minutes. How many minutes of the film are left?',37,'1 hour 45 minutes = 105 minutes. 105 − 68 = 37 minutes.',{unit:'min'}),
+  N('Mum bought 3 kg of rice and used 650 g. How many <b>kilograms</b> are left?',2.35,'3 kg = 3,000 g. 3,000 − 650 = 2,350 g = 2.35 kg.',{unit:'kg'}),
+  CH('Tap the pair that are the <b>same</b>.',['2.5 l and 250 ml','3 km 40 m and 3,040 m','1.2 kg and 120 g','45 cm and 4.5 m'],1,'3 km = 3,000 m, plus 40 m = 3,040 m.'),
+  N('A jug holds 1.8 litres. How many 300 ml glasses can it fill?',6,'1.8 litres = 1,800 ml. 1,800 ÷ 300 = 6.'),
+  N('About how many kilometres is 20 miles?',32,'5 miles ≈ 8 km. 20 miles is 4 lots of 5 miles, so 4 × 8 = 32 km.',{unit:'km'})]},
+ {t:'Angles, perimeter and area',k:'meas',tip:'Angles on a straight line add up to 180°, around a point to 360°, and in a triangle to 180°. On a clock, each number is 30° apart and the minute hand turns 6° every minute. Rectangle: area = length × width. Triangle: area = ½ × base × height.',qs:[
+  N('Two angles sit on a straight line. One is 125°. What is the other?',55,'180 − 125 = 55°.',{unit:'°',fig:angleFig(125)}),
+  N('Three angles meet at a point. Two of them are 140° and 95°. What is the third?',125,'360 − 140 − 95 = 125°.',{unit:'°'}),
+  N('A triangle has angles of 48° and 77°. What is the third angle?',55,'180 − 48 − 77 = 55°.',{unit:'°'}),
+  N('How many degrees does the minute hand turn in 15 minutes?',90,'15 × 6 = 90°.',{unit:'°'}),
+  N('A clock shows 2 o\'clock. What is the angle between the hands?',60,'2 numbers apart × 30° = 60°. That is an acute angle.',{unit:'°',fig:clockFig(2)}),
+  N('Find the perimeter of a rectangle 12 cm long and 7 cm wide.',38,'12 + 7 + 12 + 7 = 38 cm.',{unit:'cm'}),
+  N('Find the area of a rectangle 9 m long and 4 m wide.',36,'9 × 4 = 36 m².',{unit:'m²'}),
+  N('A square has a perimeter of 36 cm. What is its area?',81,'Each side is 36 ÷ 4 = 9 cm. 9 × 9 = 81 cm².',{unit:'cm²'}),
+  N('A triangle has a base of 10 cm and a height of 6 cm. What is its area?',30,'½ × 10 × 6 = 30 cm².',{unit:'cm²'}),
+  CH('Which garden has the <b>largest</b> area? A is 6 m × 9 m, B is 7 m × 7 m, C is 4 m × 12 m, D is 5 m × 10 m.',['Garden A','Garden B','Garden C','Garden D'],0,'A = 54 m², B = 49 m², C = 48 m², D = 50 m². A is largest.')]}
+]}];
+const SETN=Object.fromEntries(SETS.map(s=>[s.id,s]));
+
 /* ---------- saved progress ---------- */
 const KEY='alisaMathsHeat.v2',DK='alisaMathsHeat.dev',FK='alisaMathsHeat.fam';
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -299,10 +515,12 @@ const st=k=>{let r=0,t=0;for(const d in S.statsBy){const v=S.statsBy[d]?.[k];if(
 const stars=()=>Object.values(S.starsBy||{}).reduce((a,x)=>a+x,0);
 const pct=k=>{const [r,t]=st(k);return t?Math.round(r/t*100):null};
 const recLevel=()=>{const h=S.rounds.filter(r=>r.mode=='heat');const l=h[h.length-1];if(!l)return 0;if(l.score==l.total)return Math.min(2,l.level+1);if(l.score<=5)return Math.max(0,l.level-1);return l.level};
+const best=(sid,i)=>{let b=null;for(const r of S.rounds)if(r.mode=='set'&&r.set==sid&&r.sec==i)b=Math.max(b??0,r.score);return b};
+const rlabel=r=>r.label||(r.mode=='heat'?LV[r.level].n+' round':r.mode=='set'?`${SETN[r.set]?.name||'Revision'}: ${r.sec+1}. ${SETN[r.set]?.sections[r.sec]?.t||''}`:'Fix-it: '+TN[r.topic]);
 const weakest=()=>TOP.map(([k])=>k).sort((a,b)=>(pct(a)??101)-(pct(b)??101)||st(b)[1]-st(a)[1]);
 
 /* ---------- views ---------- */
-const app=$('#app');let R=null,CUR='home';
+const app=$('#app');let R=null,CUR='home',CURSET='wb';
 const barCol=p=>p==null?'var(--line)':p>=80?'var(--grn)':p>=50?'var(--org)':'var(--red)';
 const LESS={facts:['Factors vs multiples','var(--red)','F'],neg:['Negative numbers','var(--org)','−'],quest:['Money in two steps','var(--grn)','$']};
 
@@ -316,7 +534,11 @@ function home(){
     <svg viewBox="0 0 64 64" aria-hidden="true">${Array.from({length:i+1},(_,j)=>`<use href="#chilli" fill="${l.c}" transform="translate(${(j-i/2)*12} ${j%2?4:0}) scale(${i?0.9:1})" transform-origin="32 32"/>`).join('')}</svg>
     <b style="color:${l.c}">${l.n}</b><small>${l.s}</small></button>`).join('')}</div>
   <div class="week">This week ${days.map(([k,l])=>`<span class="day${S.days.includes(k)?' on':''}" title="${k}">${l}</span>`).join('')}
-    ${last?`<span style="margin-left:auto">Last: ${last.label||(last.mode=='heat'?LV[last.level].n+' round':'Fix-it: '+TN[last.topic])} · <b>${last.score}/${last.total}</b></span>`:''}</div>
+    ${last?`<span style="margin-left:auto">Last: ${rlabel(last)} · <b>${last.score}/${last.total}</b></span>`:''}</div>
+  <section class="panel" style="margin-top:20px"><h2>Revision sets</h2><p>Work through each section, one a day. A tick means full marks.</p>
+    ${SETS.map(st=>{const n=st.sections.length,d=st.sections.filter((x,i)=>best(st.id,i)===x.qs.length).length,t=st.sections.filter((x,i)=>best(st.id,i)!=null).length;
+      return `<button class="row" data-set="${st.id}"><span class="lesson-ico" style="background:${st.id=='wb'?'var(--red)':'var(--org)'}">${st.id=='wb'?'W':'2'}</span><span class="nm">${st.name}<div class="note" style="margin:0;font-weight:500">${st.sub}</div><div class="bar"><i style="width:${d/n*100}%;background:var(--grn)"></i></div></span><span class="pct">${d}/${n}</span></button>`}).join('')}
+  </section>
   <div class="cols">
     <section class="panel"><h2>Fix-it practice</h2><p>8 questions on one topic. Your trickiest topics are at the top.</p>
       ${w.map(k=>`<button class="row" data-fix="${k}"><span class="nm">${TN[k]}<div class="bar"><i style="width:${pct(k)??0}%;background:${barCol(pct(k))}"></i></div></span><span class="pct">${pct(k)==null?'new':pct(k)+'%'}</span></button>`).join('')}
@@ -325,6 +547,14 @@ function home(){
       ${Object.entries(LESS).map(([k,[n,c,g]])=>`<button class="row" data-lesson="${k}"><span class="lesson-ico" style="background:${c}">${g}</span><span class="nm">${n}</span><span aria-hidden="true">›</span></button>`).join('')}
       <p class="note">Your starting scores come from your Week 3 homework sheet (7 out of 10).</p></section>
   </div>`;
+}
+
+function setView(id){
+  R=null;CUR='set';CURSET=id;const st=SETN[id];
+  app.innerHTML=`<div class="qtop"><button class="x" data-view="home" aria-label="Back">‹</button><h2 style="font-size:30px">${st.name}</h2></div>
+  <p class="sub">${st.sub}. Each section starts with a Remember tip.</p>
+  <div class="panel">${st.sections.map((x,i)=>{const b=best(id,i),n=x.qs.length,full=b===n;
+    return `<button class="row" data-sec="${i}" data-sid="${id}"><span class="lesson-ico" style="background:${full?'var(--grn)':b==null?'var(--soft)':'var(--org)'};color:${b==null?'var(--ink)':'#fff'}">${full?'✓':i+1}</span><span class="nm">${x.t}<div class="note" style="margin:0;font-weight:500">${n} questions</div></span><span class="pct">${b==null?'':b+'/'+n}</span></button>`}).join('')}</div>`;
 }
 
 function topics(){
@@ -336,34 +566,39 @@ function start(mode,arg){
   CUR='round';
   let qs;
   if(mode=='heat')qs=TOP.map(([k])=>({k,...G[k](arg)}));
+  else if(mode=='set'){const sec=SETN[arg.s].sections[arg.i];qs=sec.qs.map(q=>({k:sec.k,...q}));
+    R={mode,level:0,set:arg.s,sec:arg.i,tip:sec.tip,title:sec.t,qs,i:0,res:[],inp:'',fr:['',''],fa:0,sel:[],ord:[],ch:null,done:false};return question()}
   else{const lv=recLevel();qs=Array.from({length:8},(_,i)=>({k:arg,...G[arg](Math.min(2,i<3?Math.max(0,lv-1):i<6?lv:Math.min(2,lv+1)))}))}
   R={mode,level:mode=='heat'?arg:recLevel(),topic:mode=='fix'?arg:null,qs,i:0,res:[],inp:'',fr:['',''],fa:0,sel:[],ord:[],done:false};
   question();
 }
 
 function question(){
-  const q=R.qs[R.i],L=LV[R.level];R.inp='';R.fr=['',''];R.fa=0;R.sel=[];R.ord=[];R.done=false;
+  const q=R.qs[R.i],L=LV[R.level];R.inp='';R.fr=['',''];R.fa=0;R.sel=[];R.ord=[];R.ch=null;R.done=false;
+  const olab=(o,j)=>q.lab?q.lab[j]:fmt(o);
   let body='';
   if(q.type=='num')body=`<div class="ansrow">${q.money?'<span class="unit">B$</span>':''}<div class="ansbox act" id="ab"></div>${q.unit?`<span class="unit">${q.unit}</span>`:''}</div>`;
-  if(q.type=='frac')body=`<div class="ansrow"><div class="fbox"><div class="ansbox act" id="f0" data-f="0"></div><hr><div class="ansbox" id="f1" data-f="1"></div></div><span class="hint">Tap a box to fill the top or bottom.</span></div>`;
-  if(q.type=='select')body=`<div class="chips" id="chips">${q.opts.map(o=>`<button class="chip" data-o="${o}">${fmt(o)}</button>`).join('')}</div>`;
-  if(q.type=='order')body=`<div class="chips" id="chips">${q.opts.map((o,j)=>`<button class="chip" data-j="${j}">${fmt(o)}</button>`).join('')}</div><div class="slots" id="slots" aria-label="Your order"></div><p class="hint">Tap the numbers in order. Tap one in the bottom row to take it back.</p>`;
-  const pad=q.type=='num'||q.type=='frac';
+  if(q.type=='frac'||q.type=='fracrange')body=`<div class="ansrow"><div class="fbox"><div class="ansbox act" id="f0" data-f="0"></div><hr><div class="ansbox" id="f1" data-f="1"></div></div><span class="hint">Tap a box to fill the top or bottom.</span></div>`;
+  if(q.type=='select'||q.type=='pick')body=`<div class="chips" id="chips">${q.opts.map(o=>`<button class="chip" data-o="${o}">${fmt(o)}</button>`).join('')}</div>${q.type=='pick'?`<p class="hint">Tap exactly ${q.need}.</p>`:''}`;
+  if(q.type=='choice')body=`<div class="chips col" id="chips">${q.opts.map((o,j)=>`<button class="chip txt" data-c="${j}">${o}</button>`).join('')}</div>`;
+  if(q.type=='order')body=`<div class="chips" id="chips">${q.opts.map((o,j)=>`<button class="chip" data-j="${j}">${olab(o,j)}</button>`).join('')}</div><div class="slots" id="slots" aria-label="Your order"></div><p class="hint">Tap the numbers in order. Tap one in the bottom row to take it back.</p>`;
+  const pad=q.type=='num'||q.type=='frac'||q.type=='fracrange';
   app.innerHTML=`<div class="qtop"><button class="x" data-view="home" aria-label="Stop">×</button>
     <div class="dots">${R.qs.map((_,j)=>`<i class="${j<R.i?(R.res[j]?'r':'w'):j==R.i?'cur':''}"></i>`).join('')}</div>
-    <span class="lvchip" style="background:${R.mode=='heat'?L.c:'var(--ink)'};${R.mode=='heat'?'':'color:var(--bg)'}">${R.mode=='heat'?L.n:'Fix-it'}</span></div>
-  <div class="card"><div class="meta"><span class="qn">${R.i+1}</span><span class="tp">${TN[q.k]}</span></div>
-    <p class="qt">${q.q}</p>${q.hint?`<p class="hint">${q.hint}</p>`:''}${body}</div>
-  ${pad?`<div class="pad" id="pad">${['7','8','9','⌫','4','5','6',q.type=='frac'?'⇅':'−','1','2','3',q.type=='frac'?'':'.'].map(k=>k?`<button data-k="${k}" aria-label="${k=='⌫'?'Delete':k=='⇅'?'Switch top and bottom':k}">${k}</button>`:'<span></span>').join('')}<button data-k="0" class="w2">0</button><button data-k="C" class="w2" aria-label="Clear">Clear</button></div>`:''}
+    <span class="lvchip" style="background:${R.mode=='heat'?L.c:'var(--ink)'};${R.mode=='heat'?'':'color:var(--bg)'}">${R.mode=='heat'?L.n:R.mode=='set'?'Revision':'Fix-it'}</span></div>
+  ${R.tip?`<details class="tipbox"${R.i==0?' open':''}><summary>Remember</summary><p>${R.tip}</p></details>`:''}
+  <div class="card"><div class="meta"><span class="qn">${R.i+1}</span><span class="tp">${R.mode=='set'?R.title:TN[q.k]}</span></div>
+    <p class="qt">${q.q}</p>${q.fig||''}${q.hint?`<p class="hint">${q.hint}</p>`:''}${body}</div>
+  ${pad?`<div class="pad" id="pad">${['7','8','9','⌫','4','5','6',q.type!='num'?'⇅':'−','1','2','3',q.type!='num'?'':'.'].map(k=>k?`<button data-k="${k}" aria-label="${k=='⌫'?'Delete':k=='⇅'?'Switch top and bottom':k}">${k}</button>`:'<span></span>').join('')}<button data-k="0" class="w2">0</button><button data-k="C" class="w2" aria-label="Clear">Clear</button></div>`:''}
   <div id="fb"></div><button class="btn go" id="go">Check</button>
   <p class="paper">Remember to write your working on paper.</p>`;
 }
 
 const drawInp=()=>{const q=R.qs[R.i];if(q.type=='num')$('#ab').textContent=R.inp.replace('-','−');
-  if(q.type=='frac'){for(const j of[0,1]){const e=$('#f'+j);e.textContent=R.fr[j];e.classList.toggle('act',R.fa==j)}}};
+  if(q.type=='frac'||q.type=='fracrange'){for(const j of[0,1]){const e=$('#f'+j);e.textContent=R.fr[j];e.classList.toggle('act',R.fa==j)}}};
 function key(k){
   if(R.done)return;const q=R.qs[R.i];
-  if(q.type=='frac'){if(k=='⇅'){R.fa=1-R.fa}else if(k=='⌫')R.fr[R.fa]=R.fr[R.fa].slice(0,-1);else if(k=='C')R.fr=['',''];else if(/\d/.test(k)&&R.fr[R.fa].length<4)R.fr[R.fa]+=k;drawInp();return}
+  if(q.type=='frac'||q.type=='fracrange'){if(k=='⇅'){R.fa=1-R.fa}else if(k=='⌫')R.fr[R.fa]=R.fr[R.fa].slice(0,-1);else if(k=='C')R.fr=['',''];else if(/\d/.test(k)&&R.fr[R.fa].length<4)R.fr[R.fa]+=k;drawInp();return}
   if(k=='⌫')R.inp=R.inp.slice(0,-1);else if(k=='C')R.inp='';
   else if(k=='−'||k=='-'){R.inp=R.inp.startsWith('-')?R.inp.slice(1):'-'+R.inp}
   else if(k=='.'){if(!R.inp.includes('.'))R.inp+=(R.inp==''||R.inp=='-'?'0':'')+'.'}
@@ -371,30 +606,34 @@ function key(k){
   drawInp();
 }
 
-const ansText=q=>q.type=='frac'?`${q.ans[0]}/${q.ans[1]}`:q.type=='order'?q.ans.map(fmt).join(', '):q.type=='select'?q.ans.map(fmt).join(', '):(q.money?'B$'+q.ans.toFixed(2):fmt(q.ans))+(q.unit?(q.unit=='°C'?'°C':' '+q.unit):'');
+const ansText=q=>q.type=='frac'?`${q.ans[0]}/${q.ans[1]}`:q.type=='fracrange'?`any fraction between ${q.lo[0]}/${q.lo[1]} and ${q.hi[0]}/${q.hi[1]}, for example ${q.ans[0]}/${q.ans[1]}`:q.type=='choice'?q.opts[q.ans]:q.type=='pick'?`any ${q.need} of ${q.ans.join(', ')}`:q.type=='order'?q.ans.map(v=>q.lab?q.lab[q.opts.indexOf(v)]:fmt(v)).join(', '):q.type=='select'?q.ans.map(fmt).join(', '):(q.money?'B$'+q.ans.toFixed(2):fmt(q.ans))+(q.unit?(q.unit=='°C'?'°C':' '+q.unit):'');
 function check(){
   const q=R.qs[R.i];let ok=false;
   if(q.type=='num'){if(R.inp===''||R.inp=='-'||R.inp=='.')return;ok=Math.abs(parseFloat(R.inp)-q.ans)<(q.money?.005:1e-6)}
-  if(q.type=='frac'){const n=+R.fr[0],d=+R.fr[1];if(!R.fr[0]||!R.fr[1]||d==0)return;ok=n*q.ans[1]==d*q.ans[0]}
+  if(q.type=='frac'||q.type=='fracrange'){const n=+R.fr[0],d=+R.fr[1];if(!R.fr[0]||!R.fr[1]||d==0)return;
+    ok=q.type=='fracrange'?(n*q.lo[1]>q.lo[0]*d&&n*q.hi[1]<q.hi[0]*d):q.simp?(n==q.ans[0]&&d==q.ans[1]):n*q.ans[1]==d*q.ans[0]}
+  if(q.type=='choice'){if(R.ch==null)return;ok=R.ch==q.ans}
+  if(q.type=='pick'){if(R.sel.length!=q.need)return;ok=R.sel.every(x=>q.ans.includes(x))}
   if(q.type=='select'){if(!R.sel.length)return;const s=R.sel.slice().sort((a,b)=>a-b);ok=s.length==q.ans.length&&s.every((x,j)=>x==q.ans[j])}
   if(q.type=='order'){if(R.ord.length<q.opts.length)return;ok=R.ord.every((j,p)=>q.opts[j]==q.ans[p])}
   R.done=true;R.res[R.i]=ok;const mine=S.statsBy[DEV]||(S.statsBy[DEV]={});const s2=mine[q.k]||(mine[q.k]=[0,0]);s2[1]++;if(ok){s2[0]++;S.starsBy[DEV]=(S.starsBy[DEV]||0)+1}save();$('#stars').textContent=stars();
-  const extra=q.type=='frac'&&ok&&gcd(+R.fr[0],+R.fr[1])>1?` You can simplify it to ${+R.fr[0]/gcd(+R.fr[0],+R.fr[1])}/${+R.fr[1]/gcd(+R.fr[0],+R.fr[1])}.`:'';
+  const extra=q.type=='frac'&&!q.simp&&ok&&gcd(+R.fr[0],+R.fr[1])>1?` You can simplify it to ${+R.fr[0]/gcd(+R.fr[0],+R.fr[1])}/${+R.fr[1]/gcd(+R.fr[0],+R.fr[1])}.`:'';
   $('#fb').innerHTML=`<div class="fb ${ok?'r':'w'}"><h3>${ok?pick(['Yes! Spot on.','Brilliant!','Nailed it!','Correct!']):'Not quite.'}</h3>${ok?'':`<p style="margin:0 0 6px">The answer is <b>${ansText(q)}</b>.</p>`}<p style="margin:0">${q.why}${extra}</p></div>`;
   const g=$('#go');g.textContent=R.i<R.qs.length-1?'Next question':'See my score';g.dataset.next='1';
   document.querySelectorAll('.dots i')[R.i].className=ok?'r':'w';
-  if(q.type=='select')document.querySelectorAll('#chips .chip').forEach(c=>{if(q.ans.includes(+c.dataset.o))c.classList.add('good')});
+  if(q.type=='select'||q.type=='pick')document.querySelectorAll('#chips .chip').forEach(c=>{if(q.ans.includes(+c.dataset.o))c.classList.add('good')});
+  if(q.type=='choice')document.querySelectorAll('#chips .chip')[q.ans].classList.add('good');
   $('#fb').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 
 function finish(){
   const sc=R.res.filter(Boolean).length,tot=R.qs.length;const t=today();if(!S.days.includes(t))S.days.push(t);S.days=S.days.slice(-90);
-  if(sc==tot)S.starsBy[DEV]=(S.starsBy[DEV]||0)+5;R.rid=Date.now().toString(36)+'-'+DEV;S.rounds.push({id:R.rid,at:Date.now(),date:t,mode:R.mode,level:R.level,topic:R.topic,score:sc,total:tot});S.rounds=S.rounds.slice(-300);save();$('#stars').textContent=stars();
-  const msg=sc==tot?(R.mode=='heat'&&R.level<2?`Perfect! Go hotter next time: try ${LV[R.level+1].n}.`:'Perfect score! +5 bonus stars.'):sc>=tot*.7?'Great work! Look at the red ones and try them again.':'Good effort. A fix-it round on your trickiest topic will help.';
-  app.innerHTML=`<div class="res"><p class="sub" style="margin:6px 0">${R.mode=='heat'?LV[R.level].n+' round':'Fix-it: '+TN[R.topic]}</p><div class="big">${sc}/${tot}</div><h2 style="font-size:26px;margin:8px 0 0">${msg}</h2></div>
+  if(sc==tot)S.starsBy[DEV]=(S.starsBy[DEV]||0)+5;R.rid=Date.now().toString(36)+'-'+DEV;const rec={id:R.rid,at:Date.now(),date:t,mode:R.mode,level:R.level,topic:R.topic||null,score:sc,total:tot};if(R.mode=='set'){rec.set=R.set;rec.sec=R.sec}S.rounds.push(rec);S.rounds=S.rounds.slice(-300);save();$('#stars').textContent=stars();
+  const msg=sc==tot?(R.mode=='set'?'Full marks! This section gets a tick.':R.mode=='heat'&&R.level<2?`Perfect! Go hotter next time: try ${LV[R.level+1].n}.`:'Perfect score! +5 bonus stars.'):sc>=tot*.7?'Great work! Look at the red ones and try them again.':'Good effort. A fix-it round on your trickiest topic will help.';
+  app.innerHTML=`<div class="res"><p class="sub" style="margin:6px 0">${R.mode=='heat'?LV[R.level].n+' round':R.mode=='set'?`${SETN[R.set].name}: ${R.sec+1}. ${R.title}`:'Fix-it: '+TN[R.topic]}</p><div class="big">${sc}/${tot}</div><h2 style="font-size:26px;margin:8px 0 0">${msg}</h2></div>
   <div class="rv">${R.qs.map((q,j)=>`<div><span class="mk" style="background:${R.res[j]?'var(--ok)':'var(--bad)'}">${R.res[j]?'✓':'✗'}</span>${j+1}. ${TN[q.k]}</div>`).join('')}</div>
   ${R.mode=='heat'?`<p style="text-align:center;font-weight:800;margin:0">How spicy did it feel?</p><div class="feel">${['Too mild','Just right','Too hot!'].map(f=>`<button data-feel="${f}">${f}</button>`).join('')}</div>`:''}
-  <div class="links" style="justify-content:center"><button class="btn" data-again="1">Play again</button><button class="btn alt" data-view="home">Home</button></div>`;
+  <div class="links" style="justify-content:center"><button class="btn" data-again="1">${R.mode=='set'?'Try again':'Play again'}</button>${R.mode=='set'&&R.sec<SETN[R.set].sections.length-1?`<button class="btn" data-sec="${R.sec+1}" data-sid="${R.set}">Next section</button>`:''}${R.mode=='set'?`<button class="btn alt" data-set="${R.set}">All sections</button>`:''}<button class="btn alt" data-view="home">Home</button></div>`;
   if(sc==tot)confetti();
 }
 function confetti(){const c=document.createElement('div');c.className='conf';const cols=['#e23b24','#ffc21a','#2c9a45','#f07a12','#3b82f6'];
@@ -431,7 +670,7 @@ function progress(){
     ${TOP.map(([k,n])=>{const [r,t]=st(k);return `<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;gap:8px"><b>${n}</b><span class="pct" style="white-space:nowrap">${r}/${t}</span></div><div class="bar"><i style="width:${pct(k)??0}%;background:${barCol(pct(k))}"></i></div></div>`}).join('')}</section>
   <section class="panel"><h2>Recent rounds</h2><p>${stars()} stars earned · ${S.days.length} ${S.days.length==1?'day':'days'} practised</p>
     <table><thead><tr><th>Date</th><th>Round</th><th style="text-align:right">Score</th></tr></thead><tbody>
-    ${rs.map(r=>`<tr><td style="white-space:nowrap">${r.date.slice(8)}/${r.date.slice(5,7)}</td><td>${r.label||(r.mode=='heat'?LV[r.level].n:'Fix-it: '+TN[r.topic])}${r.feel?` <span style="color:var(--mute)">(${r.feel})</span>`:''}</td><td class="n">${r.score}/${r.total}</td></tr>`).join('')}</tbody></table>
+    ${rs.map(r=>`<tr><td style="white-space:nowrap">${r.date.slice(8)}/${r.date.slice(5,7)}</td><td>${rlabel(r)}${r.feel?` <span style="color:var(--mute)">(${r.feel})</span>`:''}</td><td class="n">${r.score}/${r.total}</td></tr>`).join('')}</tbody></table>
     <div class="links"><button class="btn alt" id="reset">Start fresh</button></div><p class="note" id="rnote">Start fresh clears progress on every synced phone.</p></section></div>
   <section class="panel" id="syncp" style="margin-top:16px"></section>`;
   drawSync();
@@ -441,7 +680,7 @@ function progress(){
 const SY={st:'off',msg:''};let fb=null,unsub=null,pushT=null;
 const fmtCode=c=>(c.match(/.{1,5}/g)||[]).join('-');
 const newCode=()=>{const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint32Array(20));let s='';for(const x of r)s+=A[x%A.length];return s};
-const refresh=()=>{$('#stars').textContent=stars();if(!R&&(CUR=='home'||CUR=='progress'))({home,progress}[CUR])()};
+const refresh=()=>{$('#stars').textContent=stars();if(R)return;if(CUR=='home'||CUR=='progress')({home,progress}[CUR])();else if(CUR=='set')setView(CURSET)};
 const SYL={off:['Off','var(--line)'],connecting:['Connecting…','var(--yel)'],ok:['Up to date','var(--ok)'],offline:['Offline: will sync when back online','var(--org)'],error:['Problem syncing','var(--bad)']};
 function drawSync(){
   const d=$('#sdot');const fam=lsGet(FK);if(d){d.style.background=fam?SYL[SY.st][1]:'transparent';d.title='Sync: '+(fam?SYL[SY.st][0]:'off')}
@@ -486,7 +725,9 @@ document.addEventListener('click',e=>{
   if(b.dataset.lv)return start('heat',+b.dataset.lv);
   if(b.dataset.fix)return start('fix',b.dataset.fix);
   if(b.dataset.lesson)return lesson(b.dataset.lesson);
-  if(b.dataset.again)return start(R.mode,R.mode=='heat'?R.level:R.topic);
+  if(b.dataset.set)return setView(b.dataset.set);
+  if(b.dataset.sec!=null&&b.dataset.sid)return start('set',{s:b.dataset.sid,i:+b.dataset.sec});
+  if(b.dataset.again)return start(R.mode,R.mode=='heat'?R.level:R.mode=='set'?{s:R.set,i:R.sec}:R.topic);
   if(b.dataset.feel){const rr=S.rounds.find(x=>x.id==R.rid);if(rr){rr.feel=b.dataset.feel;save()}document.querySelectorAll('[data-feel]').forEach(x=>x.classList.toggle('on',x==b));return}
   if(b.id=='reset'){if(b.dataset.sure){S=seed(Date.now());save();return home()}b.dataset.sure=1;b.textContent='Tap again to clear everything';return}
   if(b.id=='sstart'){lsSet(FK,newCode());return syncStart()}
@@ -497,16 +738,17 @@ document.addEventListener('click',e=>{
   if(b.dataset.f!=null){R.fa=+b.dataset.f;return drawInp()}
   if(b.id=='go'){if(b.dataset.next){R.i++;return R.i<R.qs.length?question():finish()}return check()}
   const q=R.qs[R.i];if(R.done)return;
-  if(b.dataset.o!=null&&q.type=='select'){const o=+b.dataset.o,ix=R.sel.indexOf(o);ix<0?R.sel.push(o):R.sel.splice(ix,1);b.classList.toggle('on');return}
+  if(b.dataset.c!=null&&q.type=='choice'){R.ch=+b.dataset.c;document.querySelectorAll('#chips .chip').forEach(c=>c.classList.toggle('on',c==b));return}
+  if(b.dataset.o!=null&&(q.type=='select'||q.type=='pick')){const o=+b.dataset.o,ix=R.sel.indexOf(o);ix<0?R.sel.push(o):R.sel.splice(ix,1);b.classList.toggle('on');return}
   if(b.dataset.j!=null&&q.type=='order'){const j=+b.dataset.j;if(b.closest('#slots')){R.ord.splice(R.ord.indexOf(j),1)}else if(!R.ord.includes(j))R.ord.push(j);
-    $('#slots').innerHTML=R.ord.map(x=>`<button class="chip" data-j="${x}">${fmt(q.opts[x])}</button>`).join('');document.querySelectorAll('#chips .chip').forEach(c=>c.classList.toggle('used',R.ord.includes(+c.dataset.j)))}
+    $('#slots').innerHTML=R.ord.map(x=>`<button class="chip" data-j="${x}">${q.lab?q.lab[x]:fmt(q.opts[x])}</button>`).join('');document.querySelectorAll('#chips .chip').forEach(c=>c.classList.toggle('used',R.ord.includes(+c.dataset.j)))}
 });
 document.addEventListener('click',e=>{const f=e.target.closest('.ansbox[data-f]');if(f&&R&&!R.done){R.fa=+f.dataset.f;drawInp()}});
 document.addEventListener('keydown',e=>{if(!R||!$('#go'))return;const q=R.qs[R.i];
   if(e.key=='Enter'){e.preventDefault();$('#go').click();return}
-  if(q.type!='num'&&q.type!='frac')return;
-  const m={Backspace:'⌫','-':'−','.':'.','/':'⇅'};if(/^\d$/.test(e.key))key(e.key);else if(m[e.key]){e.preventDefault();key(q.type=='frac'&&m[e.key]=='.'?'':m[e.key])}});
-window.__G=G;window.__merge=merge;window.__canon=canon;
+  if(q.type!='num'&&q.type!='frac'&&q.type!='fracrange')return;
+  const m={Backspace:'⌫','-':'−','.':'.','/':'⇅'};if(/^\d$/.test(e.key))key(e.key);else if(m[e.key]){e.preventDefault();key(q.type!='num'&&m[e.key]=='.'?'':m[e.key])}});
+window.__G=G;window.__SETS=SETS;window.__merge=merge;window.__canon=canon;
 home();
 if(lsGet(FK))syncStart();
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
