@@ -506,8 +506,17 @@ const KEY='alisaMathsHeat.v2',DK='alisaMathsHeat.dev',FK='alisaMathsHeat.fam';
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
 let DEV=lsGet(DK);if(!DEV){DEV=Math.random().toString(36).slice(2,10);lsSet(DK,DEV)}
-const seed=(epoch=0)=>({v:2,epoch,starsBy:{},days:[],rounds:[{id:'paper-w3',at:Date.UTC(2026,10,30),date:'2026-11-30',mode:'paper',level:0,score:7,total:10,label:'Week 3 homework sheet'}],
+const seed0=(epoch=0)=>({v:2,epoch,starsBy:{},days:[],rounds:[{id:'paper-w3',at:Date.UTC(2026,10,30),date:'2026-11-30',mode:'paper',level:0,score:7,total:10,label:'Week 3 homework sheet'}],
   statsBy:{paper:{pv:[1,1],add:[1,1],mul:[1,1],div:[1,1],frac:[1,1],dec:[1,1],neg:[0,1],facts:[0,1],meas:[1,1],quest:[0,1]}}});
+/* school homework sheets Weeks 1-3 (10, 10 and 7 out of 10), counted as starting scores */
+const PAPER={pv:[3,3],add:[3,3],mul:[3,3],div:[3,3],frac:[3,3],dec:[3,3],neg:[2,3],facts:[2,3],meas:[3,3],quest:[2,3]};
+const upgradePaper=st=>{let ch=false;
+  for(const [id,d,dt,lab] of [['paper-w1',16,'2026-11-16','Week 1 homework sheet'],['paper-w2',23,'2026-11-23','Week 2 homework sheet']])
+    if(!st.rounds.some(r=>r.id==id)){st.rounds.push({id,at:Date.UTC(2026,10,d),date:dt,mode:'paper',level:0,score:10,total:10,label:lab});ch=true}
+  st.statsBy=st.statsBy||{};const pt=Object.values(st.statsBy.paper||{}).reduce((a,v)=>a+(v?v[1]:0),0);
+  if(pt<30){st.statsBy.paper=JSON.parse(JSON.stringify(PAPER));ch=true}
+  if(ch)st.rounds.sort((a,b)=>(a.at||0)-(b.at||0));return ch};
+const seed=(epoch=0)=>{const x=seed0(epoch);upgradePaper(x);return x};
 const sumT=o=>Object.values(o||{}).reduce((s,v)=>s+(v?v[1]:0),0);
 /* merge two saved states: each phone only adds to its own counters, rounds are joined by id, a newer "start fresh" wins */
 const merge=(a,b)=>{if(!b)return a;if(!a)return b;const ea=a.epoch||0,eb=b.epoch||0;if(eb>ea)return b;if(ea>eb)return a;
@@ -518,6 +527,7 @@ const merge=(a,b)=>{if(!b)return a;if(!a)return b;const ea=a.epoch||0,eb=b.epoch
   m.rounds=[...rs.values()].sort((p,q)=>(p.at||0)-(q.at||0)).slice(-300);return m};
 const canon=o=>JSON.stringify(o,(k,v)=>v&&typeof v=='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((r,x)=>(r[x]=v[x],r),{}):v);
 let S;try{S=JSON.parse(lsGet(KEY))}catch(e){S=null}if(!S||S.v!=2)S=seed();
+if(upgradePaper(S))lsSet(KEY,JSON.stringify(S));
 let onSave=null;
 const save=()=>{lsSet(KEY,JSON.stringify(S));onSave&&onSave()};
 const st=k=>{let r=0,t=0;for(const d in S.statsBy){const v=S.statsBy[d]?.[k];if(v){r+=v[0];t+=v[1]}}return [r,t]};
@@ -555,7 +565,7 @@ function home(){
       <div class="links"><button class="btn alt" data-view="topics">All topics</button><button class="btn alt" data-view="progress">My progress</button></div></section>
     <section class="panel"><h2>Mini lessons</h2><p>Quick reminders for the things that tripped you up.</p>
       ${Object.entries(LESS).map(([k,[n,c,g]])=>`<button class="row" data-lesson="${k}"><span class="lesson-ico" style="background:${c}">${g}</span><span class="nm">${n}</span><span aria-hidden="true">›</span></button>`).join('')}
-      <p class="note">Your starting scores come from your Week 3 homework sheet (7 out of 10).</p></section>
+      <p class="note">Your starting scores come from your Week 1 to 3 homework sheets (10, 10 and 7 out of 10).</p></section>
   </div>`;
 }
 
