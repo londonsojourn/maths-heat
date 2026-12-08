@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // One document per family, named by the 20-character family code.
+    // Phones can read and write a family they know the code for,
+    // but nobody can list the families or delete them.
+    match /families/{fam} {
+      allow get: if request.auth != null && fam.size() == 20;
+      allow create, update: if request.auth != null && fam.size() == 20
+        && request.resource.data.keys().hasOnly(['s', 't', 'by'])
+        && request.resource.data.s is string
+        && request.resource.data.s.size() < 500000;
+    }
+  }
+}
