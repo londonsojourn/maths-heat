@@ -1,6 +1,6 @@
 // Offline support for Maths Heat. Bump the version when you change any file.
-const C = 'maths-heat-v2';
-const SHELL = ['./', 'index.html', 'config.js', 'manifest.webmanifest',
+const C = 'maths-heat-v3';
+const SHELL = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'extra-sets.json',
   'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

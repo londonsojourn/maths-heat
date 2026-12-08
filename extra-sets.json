@@ -1,0 +1,540 @@
+{
+ "sets": [
+  {
+   "id": "s3",
+   "name": "Practice set 3",
+   "sub": "Extra practice on factors, negatives and money (8 Dec 2026)",
+   "date": "2026-12-08",
+   "sections": [
+    {
+     "t": "Factors and multiples",
+     "k": "facts",
+     "tip": "Factors fit INTO a number: find them in pairs (18 = 1 × 18, 2 × 9, 3 × 6). Multiples come OUT of the times table (18, 36, 54…). 1 and the number itself are always factors.",
+     "qs": [
+      {
+       "q": "Tap <b>all</b> the factors of 30.",
+       "type": "select",
+       "opts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+       ],
+       "ans": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        10,
+        15,
+        30
+       ],
+       "why": "Factor pairs: 1 × 30, 2 × 15, 3 × 10, 5 × 6."
+      },
+      {
+       "q": "Tap <b>all</b> the factors of 28.",
+       "type": "select",
+       "opts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+       ],
+       "ans": [
+        1,
+        2,
+        4,
+        7,
+        14,
+        28
+       ],
+       "why": "Factor pairs: 1 × 28, 2 × 14, 4 × 7."
+      },
+      {
+       "q": "Tap the multiples of 7.",
+       "type": "select",
+       "opts": [
+        14,
+        17,
+        21,
+        27,
+        35,
+        47,
+        56,
+        64
+       ],
+       "ans": [
+        14,
+        21,
+        35,
+        56
+       ],
+       "why": "14 = 7 × 2, 21 = 7 × 3, 35 = 7 × 5, 56 = 7 × 8."
+      },
+      {
+       "q": "Is 6 a <b>factor</b> or a <b>multiple</b> of 24?",
+       "type": "choice",
+       "opts": [
+        "A factor",
+        "A multiple",
+        "Neither"
+       ],
+       "ans": 0,
+       "why": "6 fits into 24 exactly (6 × 4 = 24), so 6 is a factor of 24."
+      },
+      {
+       "q": "Is 48 a <b>factor</b> or a <b>multiple</b> of 12?",
+       "type": "choice",
+       "opts": [
+        "A factor",
+        "A multiple",
+        "Neither"
+       ],
+       "ans": 1,
+       "why": "48 is in the 12 times table (12 × 4 = 48), so 48 is a multiple of 12."
+      },
+      {
+       "q": "What is the highest common factor (HCF) of 20 and 32?",
+       "type": "num",
+       "ans": 4,
+       "why": "Factors of 20: 1, 2, 4, 5, 10, 20. Factors of 32: 1, 2, 4, 8, 16, 32. The biggest in both is 4."
+      },
+      {
+       "q": "What is the smallest number that is a multiple of both 4 and 6?",
+       "type": "num",
+       "ans": 12,
+       "why": "Multiples of 4: 4, 8, 12… Multiples of 6: 6, 12… The first in both is 12."
+      },
+      {
+       "q": "Tap the prime numbers.",
+       "type": "select",
+       "opts": [
+        9,
+        11,
+        15,
+        17,
+        21,
+        23,
+        25,
+        31
+       ],
+       "ans": [
+        11,
+        17,
+        23,
+        31
+       ],
+       "why": "9 = 3 × 3, 15 = 3 × 5, 21 = 3 × 7, 25 = 5 × 5. The others only divide by 1 and themselves."
+      }
+     ]
+    },
+    {
+     "t": "Negative numbers",
+     "k": "neg",
+     "tip": "On a number line, further left is smaller: −7 is less than −2 (it is colder). Keep each minus sign with its own number. Adding moves right, taking away moves left.",
+     "qs": [
+      {
+       "q": "Put these in order, <u>smallest first</u>.",
+       "type": "order",
+       "opts": [
+        2,
+        -6,
+        0,
+        -1,
+        5
+       ],
+       "ans": [
+        -6,
+        -1,
+        0,
+        2,
+        5
+       ],
+       "why": "Further left is smaller: −6, −1, 0, 2, 5."
+      },
+      {
+       "q": "Put these in order, <u>smallest first</u>.",
+       "type": "order",
+       "opts": [
+        -3,
+        4,
+        -8,
+        1,
+        -5
+       ],
+       "ans": [
+        -8,
+        -5,
+        -3,
+        1,
+        4
+       ],
+       "why": "−8 is the coldest, then −5, then −3, then 1 and 4."
+      },
+      {
+       "q": "−3 − 6 =",
+       "type": "num",
+       "ans": -9,
+       "why": "Start at −3 and count 6 to the left: −9."
+      },
+      {
+       "q": "−7 + 10 =",
+       "type": "num",
+       "ans": 3,
+       "why": "Start at −7 and count 10 to the right: 7 steps to 0, then 3 more is 3."
+      },
+      {
+       "q": "What is 9 less than 4?",
+       "type": "num",
+       "ans": -5,
+       "why": "Count back 9 from 4: 4 steps to 0, then 5 more is −5."
+      },
+      {
+       "q": "Which is colder, −5°C or −2°C?",
+       "type": "choice",
+       "opts": [
+        "−5°C",
+        "−2°C",
+        "They are the same"
+       ],
+       "ans": 0,
+       "why": "−5 is further below zero than −2, so −5°C is colder."
+      },
+      {
+       "q": "The temperature was 3°C. It fell by 8 degrees. What is the temperature now?",
+       "type": "num",
+       "ans": -5,
+       "why": "3 − 8 = −5°C.",
+       "unit": "°C"
+      },
+      {
+       "q": "Fill the gap. The jumps are all the same size: −10, −7, −4, ☐",
+       "type": "num",
+       "ans": -1,
+       "why": "The jumps are +3: −10, −7, −4, −1."
+      }
+     ]
+    },
+    {
+     "t": "Money problems in two steps",
+     "k": "quest",
+     "tip": "Step 1: add up what is spent. Step 2: take it away from the money you started with. Write B$20 as 20.00 and line up the decimal points. Always put B$ in your answer.",
+     "qs": [
+      {
+       "q": "Aisyah has B$10. She buys a drink for B$1.75 and a sandwich for B$3.50. How much is left?",
+       "type": "num",
+       "ans": 4.75,
+       "why": "Step 1: 1.75 + 3.50 = 5.25. Step 2: 10.00 − 5.25 = B$4.75.",
+       "money": 1
+      },
+      {
+       "q": "Hakim has B$20. He buys a book for B$7.25 and a pen for B$2.90. How much is left?",
+       "type": "num",
+       "ans": 9.85,
+       "why": "Step 1: 7.25 + 2.90 = 10.15. Step 2: 20.00 − 10.15 = B$9.85.",
+       "money": 1
+      },
+      {
+       "q": "Pencils cost B$0.45 each. How much do 6 pencils cost?",
+       "type": "num",
+       "ans": 2.7,
+       "why": "6 × 45 cents = 270 cents = B$2.70.",
+       "money": 1
+      },
+      {
+       "q": "Siti buys 3 notebooks at B$1.80 each. She pays with B$10. How much change does she get?",
+       "type": "num",
+       "ans": 4.6,
+       "why": "Step 1: 3 × 1.80 = 5.40. Step 2: 10.00 − 5.40 = B$4.60.",
+       "money": 1
+      },
+      {
+       "q": "A toy costs B$12.50. Adam has saved B$8.75. How much more does he need?",
+       "type": "num",
+       "ans": 3.75,
+       "why": "12.50 − 8.75 = B$3.75.",
+       "money": 1
+      },
+      {
+       "q": "Mum buys rice for B$6.40, eggs for B$3.20 and milk for B$2.85. How much does she spend altogether?",
+       "type": "num",
+       "ans": 12.45,
+       "why": "6.40 + 3.20 + 2.85 = B$12.45.",
+       "money": 1
+      },
+      {
+       "q": "Tickets cost B$4.50 for a child. How much do 4 child tickets cost?",
+       "type": "num",
+       "ans": 18.0,
+       "why": "4 × 4.50 = B$18.00.",
+       "money": 1
+      },
+      {
+       "q": "Danial pays for a B$13.65 lunch with a B$20 note. How much change does he get?",
+       "type": "num",
+       "ans": 6.35,
+       "why": "20.00 − 13.65 = B$6.35.",
+       "money": 1
+      }
+     ]
+    },
+    {
+     "t": "Fractions",
+     "k": "frac",
+     "tip": "To find a fraction of an amount, divide by the bottom, then multiply by the top. To add or take away, make the bottom numbers the same first. Simplify by dividing top and bottom by the same number.",
+     "qs": [
+      {
+       "q": "[2/5] of 45 =",
+       "type": "num",
+       "ans": 18,
+       "why": "45 ÷ 5 = 9, then 9 × 2 = 18."
+      },
+      {
+       "q": "[3/4] of 36 =",
+       "type": "num",
+       "ans": 27,
+       "why": "36 ÷ 4 = 9, then 9 × 3 = 27."
+      },
+      {
+       "q": "Write [12/16] in its simplest form.",
+       "type": "frac",
+       "ans": [
+        3,
+        4
+       ],
+       "why": "Divide top and bottom by 4: 3/4.",
+       "simp": 1
+      },
+      {
+       "q": "[1/3] + [1/6]",
+       "type": "frac",
+       "ans": [
+        1,
+        2
+       ],
+       "why": "1/3 = 2/6, so 2/6 + 1/6 = 3/6 = 1/2."
+      },
+      {
+       "q": "[3/4] − [1/8]",
+       "type": "frac",
+       "ans": [
+        5,
+        8
+       ],
+       "why": "3/4 = 6/8, so 6/8 − 1/8 = 5/8."
+      },
+      {
+       "q": "[5/8] = [?/24]",
+       "type": "num",
+       "ans": 15,
+       "why": "8 × 3 = 24, so 5 × 3 = 15."
+      },
+      {
+       "q": "Which is bigger, [3/5] or [2/3]?",
+       "type": "choice",
+       "opts": [
+        "3/5",
+        "2/3",
+        "They are the same"
+       ],
+       "ans": 1,
+       "why": "Fifteenths: 3/5 = 9/15 and 2/3 = 10/15, so 2/3 is bigger."
+      },
+      {
+       "q": "[1/4] of a 60-minute lesson is spent reading. How many minutes is that?",
+       "type": "num",
+       "ans": 15,
+       "why": "60 ÷ 4 = 15 minutes.",
+       "unit": "min"
+      }
+     ]
+    },
+    {
+     "t": "Decimals and rounding",
+     "k": "dec",
+     "tip": "Tenths are the first place after the point, hundredths the second. To round, look at the next digit along: 5 or more, round up. Line up the decimal points when adding or taking away.",
+     "qs": [
+      {
+       "q": "Write [3/10] as a decimal.",
+       "type": "num",
+       "ans": 0.3,
+       "why": "Three tenths: 0.3."
+      },
+      {
+       "q": "Write [47/100] as a decimal.",
+       "type": "num",
+       "ans": 0.47,
+       "why": "Forty-seven hundredths: 0.47."
+      },
+      {
+       "q": "2.6 + 1.75 =",
+       "type": "num",
+       "ans": 4.35,
+       "why": "Write 2.6 as 2.60: 2.60 + 1.75 = 4.35."
+      },
+      {
+       "q": "5 − 1.4 =",
+       "type": "num",
+       "ans": 3.6,
+       "why": "5.0 − 1.4 = 3.6."
+      },
+      {
+       "q": "Round 6.48 to the nearest whole number.",
+       "type": "num",
+       "ans": 6,
+       "why": "Look at the tenths digit (4): less than 5, so 6."
+      },
+      {
+       "q": "Round 13.65 to one decimal place.",
+       "type": "num",
+       "ans": 13.7,
+       "why": "Look at the hundredths digit (5): 5 or more, so round up to 13.7."
+      },
+      {
+       "q": "3.2 × 10 =",
+       "type": "num",
+       "ans": 32,
+       "why": "Multiplying by 10 moves the digits one place left: 32."
+      },
+      {
+       "q": "Put these in order, <u>smallest first</u>.",
+       "type": "order",
+       "opts": [
+        0.7,
+        0.07,
+        0.75,
+        0.57
+       ],
+       "ans": [
+        0.07,
+        0.57,
+        0.7,
+        0.75
+       ],
+       "why": "With two decimal places: 0.07, 0.57, 0.70, 0.75."
+      }
+     ]
+    },
+    {
+     "t": "Mixed review",
+     "k": "pv",
+     "tip": "Read each question twice and underline the numbers. Show your working on paper, then check: add back after subtracting, and multiply back after dividing.",
+     "qs": [
+      {
+       "q": "What is the value of the digit 4 in 247,310?",
+       "type": "num",
+       "ans": 40000,
+       "why": "The 4 is in the ten thousands column: 40,000."
+      },
+      {
+       "q": "6,048 + 2,975 =",
+       "type": "num",
+       "ans": 9023,
+       "why": "Column addition, carrying as you go: 9,023.",
+       "k": "add"
+      },
+      {
+       "q": "5,000 − 1,864 =",
+       "type": "num",
+       "ans": 3136,
+       "why": "Exchange across the zeros. Check: 3,136 + 1,864 = 5,000.",
+       "k": "add"
+      },
+      {
+       "q": "248 × 6 =",
+       "type": "num",
+       "ans": 1488,
+       "why": "200 × 6 = 1,200, 40 × 6 = 240, 8 × 6 = 48. Total 1,488.",
+       "k": "mul"
+      },
+      {
+       "q": "1,296 ÷ 8 =",
+       "type": "num",
+       "ans": 162,
+       "why": "Check: 162 × 8 = 1,296.",
+       "k": "div"
+      },
+      {
+       "q": "A film starts at 16:45 and lasts 1 hour 30 minutes. How many minutes past 18:00 does it end?",
+       "type": "num",
+       "ans": 15,
+       "why": "16:45 + 1 h 30 min = 18:15, which is 15 minutes past 18:00.",
+       "k": "meas",
+       "unit": "min"
+      },
+      {
+       "q": "Find the missing angle.",
+       "type": "num",
+       "ans": 42,
+       "why": "Angles on a straight line add up to 180°: 180 − 138 = 42°.",
+       "k": "meas",
+       "unit": "°",
+       "fig": {
+        "angle": 138
+       }
+      },
+      {
+       "q": "A rectangle is 7 cm long and 4 cm wide. What is its perimeter?",
+       "type": "num",
+       "ans": 22,
+       "why": "7 + 4 + 7 + 4 = 22 cm.",
+       "k": "meas",
+       "unit": "cm"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

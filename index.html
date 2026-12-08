@@ -145,6 +145,7 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .tipbox{background:var(--soft);border:1px dashed var(--line);border-radius:16px;padding:10px 14px;margin:0 0 12px;font-size:15px}
 .tipbox summary{font-weight:800;cursor:pointer;min-height:28px}
 .tipbox p{margin:6px 0 0}
+.older summary{font-weight:800;cursor:pointer;margin-top:12px;min-height:32px}
 </style>
 
 <style>
@@ -491,6 +492,14 @@ const SETS=[
   CH('Which garden has the <b>largest</b> area? A is 6 m × 9 m, B is 7 m × 7 m, C is 4 m × 12 m, D is 5 m × 10 m.',['Garden A','Garden B','Garden C','Garden D'],0,'A = 54 m², B = 49 m², C = 48 m², D = 50 m². A is largest.')]}
 ]}];
 const SETN=Object.fromEntries(SETS.map(s=>[s.id,s]));
+const BASE_SETS=SETS.length;
+/* extra sets live in extra-sets.json: fractions written as [3/4], figures as {"angle":112} or {"clock":3} */
+const mdFrac=v=>typeof v=='string'?v.replace(/\[(\d+|\?)\/(\d+|\?)\]/g,(m,a,b)=>F(a,b)):v;
+const figOf=f=>!f?'':typeof f=='string'?f:f.angle!=null?angleFig(+f.angle):f.clock!=null?clockFig(+f.clock):'';
+function addSets(list){let n=0;for(const st of list||[]){if(!st||!st.id||SETN[st.id]||!Array.isArray(st.sections))continue;
+  st.sections.forEach(sec=>{sec.tip=mdFrac(sec.tip||'');sec.qs=(sec.qs||[]).map(q=>({...q,q:mdFrac(q.q),why:mdFrac(q.why||''),hint:mdFrac(q.hint),fig:figOf(q.fig),
+    opts:Array.isArray(q.opts)?q.opts.map(mdFrac):q.opts}))});
+  SETS.push(st);SETN[st.id]=st;n++}return n}
 
 /* ---------- saved progress ---------- */
 const KEY='alisaMathsHeat.v2',DK='alisaMathsHeat.dev',FK='alisaMathsHeat.fam';
@@ -536,8 +545,9 @@ function home(){
   <div class="week">This week ${days.map(([k,l])=>`<span class="day${S.days.includes(k)?' on':''}" title="${k}">${l}</span>`).join('')}
     ${last?`<span style="margin-left:auto">Last: ${rlabel(last)} · <b>${last.score}/${last.total}</b></span>`:''}</div>
   <section class="panel" style="margin-top:20px"><h2>Revision sets</h2><p>Work through each section, one a day. A tick means full marks.</p>
-    ${SETS.map(st=>{const n=st.sections.length,d=st.sections.filter((x,i)=>best(st.id,i)===x.qs.length).length,t=st.sections.filter((x,i)=>best(st.id,i)!=null).length;
-      return `<button class="row" data-set="${st.id}"><span class="lesson-ico" style="background:${st.id=='wb'?'var(--red)':'var(--org)'}">${st.id=='wb'?'W':'2'}</span><span class="nm">${st.name}<div class="note" style="margin:0;font-weight:500">${st.sub}</div><div class="bar"><i style="width:${d/n*100}%;background:var(--grn)"></i></div></span><span class="pct">${d}/${n}</span></button>`}).join('')}
+    ${(()=>{const ord=[...SETS.slice(BASE_SETS).reverse(),...SETS.slice(0,BASE_SETS)];const row=st=>{const n=st.sections.length,d=st.sections.filter((x,i)=>best(st.id,i)===x.qs.length).length,ic=st.id=='wb'?'W':(st.id.match(/\d+/)||['★'])[0];
+      return `<button class="row" data-set="${st.id}"><span class="lesson-ico" style="background:${st.id=='wb'?'var(--red)':st.id=='s2'?'var(--org)':'var(--grn)'}">${ic}</span><span class="nm">${st.name}<div class="note" style="margin:0;font-weight:500">${st.sub}</div><div class="bar"><i style="width:${d/n*100}%;background:var(--grn)"></i></div></span><span class="pct">${d}/${n}</span></button>`};
+      return ord.slice(0,4).map(row).join('')+(ord.length>4?`<details class="older"><summary>Older sets (${ord.length-4})</summary>${ord.slice(4).map(row).join('')}</details>`:'')})()}
   </section>
   <div class="cols">
     <section class="panel"><h2>Fix-it practice</h2><p>8 questions on one topic. Your trickiest topics are at the top.</p>
@@ -750,6 +760,7 @@ document.addEventListener('keydown',e=>{if(!R||!$('#go'))return;const q=R.qs[R.i
   const m={Backspace:'⌫','-':'−','.':'.','/':'⇅'};if(/^\d$/.test(e.key))key(e.key);else if(m[e.key]){e.preventDefault();key(q.type!='num'&&m[e.key]=='.'?'':m[e.key])}});
 window.__G=G;window.__SETS=SETS;window.__merge=merge;window.__canon=canon;
 home();
+fetch('extra-sets.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&addSets(j.sets))refresh()}).catch(()=>{});
 if(lsGet(FK))syncStart();
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
