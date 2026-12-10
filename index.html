@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Maths Heat">
 <meta name="theme-color" content="#e23b24">
 <script src="config.js"></script>
-<meta name="claude:search" content="A children's maths practice app styled like a chilli heat scale. Pick Mild, Medium or Hot for a ten-question round covering place value, the four operations, fractions, decimals, negative numbers, factors, measures and money problems, answered on a big on-screen keypad. Includes revision sets worked section by section, fix-it practice for tricky topics, short illustrated lessons, stars and a progress view.">
+<meta name="claude:search" content="A children's maths practice app styled like a chilli heat scale. Pick Mild, Medium or Hot for a ten-question round covering place value, the four operations, fractions, decimals, negative numbers, factors, measures and money problems, answered on a big on-screen keypad. Includes the 10 workbook topics with self-ratings, ranks, badges, daily streaks, boss battles against a chilli dragon, revision sets worked section by section, fix-it practice for tricky topics, short illustrated lessons, stars and a progress view.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
 <style>
@@ -146,6 +146,54 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .tipbox summary{font-weight:800;cursor:pointer;min-height:28px}
 .tipbox p{margin:6px 0 0}
 .older summary{font-weight:800;cursor:pointer;margin-top:12px;min-height:32px}
+.me{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:10px 12px;margin:0 0 14px}
+@media(max-width:560px){.me{grid-template-columns:minmax(0,1fr) auto}.me .rank{grid-column:1/-1}}
+.rank,.stk{display:flex;align-items:center;gap:10px;min-width:0}
+.rk-t{flex:1;min-width:0}
+.rk-t b,.stk b{font-family:"Baloo 2",sans-serif;font-size:19px;line-height:1.1;display:block}
+.rk-t small,.stk small,.bbtn small{display:block;color:var(--mute);font-size:13px;line-height:1.3}
+.bbtn{display:flex;align-items:center;gap:6px;min-height:48px;padding:4px 10px;border-radius:14px;border:1px solid var(--line);background:var(--bg);text-align:left}
+.bbtn b{font-family:"Baloo 2",sans-serif;font-size:18px;display:block;line-height:1}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.bcard{display:grid;justify-items:center;align-content:start;text-align:center;gap:4px;padding:12px 8px;border-radius:16px;border:1px solid var(--line)}
+.bcard.on{background:color-mix(in srgb,var(--yel) 14%,var(--bg));border-color:var(--yel)}
+.bcard b{font-size:15px;line-height:1.2}
+.bcard small{font-size:13px;color:var(--mute);line-height:1.3}
+.bcard:not(.on) b{color:var(--mute)}
+.ranks{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:4px}
+.rk{display:grid;justify-items:center;text-align:center;padding:6px;border-radius:12px;opacity:.5}
+.rk.on{opacity:1}
+.rk.cur{background:var(--soft);outline:2px solid var(--yel)}
+.rk b{font-size:13px;line-height:1.2}
+.rk small{font-size:12px;color:var(--mute)}
+.newb{text-align:center;margin:10px 0 16px}
+.newb h3{font-size:24px;margin-bottom:8px}
+.newb .bgrid{justify-content:center;grid-template-columns:repeat(auto-fit,minmax(130px,160px))}
+.rankup{text-align:center;font-size:20px;margin:0 0 14px;padding:10px;border-radius:14px;background:var(--soft)}
+.arena{position:relative;border-radius:22px;padding:10px 14px 12px;margin-bottom:12px;background:linear-gradient(180deg,color-mix(in srgb,var(--org) 18%,var(--bg)),var(--bg));border:2px solid var(--line);overflow:hidden}
+.bossbar{display:flex;align-items:center;gap:10px}
+.bossbar b{font-family:"Baloo 2",sans-serif;font-size:18px;white-space:nowrap}
+.hp{flex:1;height:14px;border-radius:9px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.hp i{display:block;height:100%;background:linear-gradient(90deg,#e23b24,#f07a12);transition:width .4s}
+.hpn{font-weight:800;font-size:14px;white-space:nowrap}
+.dragon{display:block;width:min(230px,66%);height:auto;margin:2px auto 0;transition:transform .5s,opacity .5s,filter .5s}
+.dragon .fire{opacity:0;transition:opacity .15s}
+.arena.burn .dragon .fire{opacity:1}
+.arena.burn{animation:burn .7s}
+.arena.hit .dragon{animation:shake .45s}
+.arena.dead .dragon{transform:rotate(-14deg) translateY(18px);opacity:.45;filter:grayscale(.7)}
+.me2{display:flex;align-items:center;gap:4px;font-weight:800}
+.me2>span:first-child{margin-right:4px}
+.combo{margin-left:auto;background:var(--yel);color:#231815;border-radius:999px;padding:2px 10px;font-size:14px;white-space:nowrap}
+.bossrow{border:2px solid var(--red)}
+.wbgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+@media(max-width:640px){.wbgrid{grid-template-columns:minmax(0,1fr)}}
+.wbic{width:44px;height:36px;flex:none;border:2px solid var(--ink);border-radius:8px;display:grid;place-items:center;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:16px;white-space:nowrap}
+.rchip{font-size:13px;font-weight:800;padding:3px 9px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;color:var(--mute)}
+.rate{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 18px}
+.rate button{min-height:48px;padding:0 16px;border-radius:14px;border:2px solid var(--line);font-weight:800}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px) rotate(-3deg)}40%{transform:translateX(9px) rotate(2deg)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+@keyframes burn{0%{box-shadow:inset 0 0 0 0 rgba(226,59,36,0)}30%{box-shadow:inset 0 0 60px 12px rgba(226,59,36,.55)}100%{box-shadow:inset 0 0 0 0 rgba(226,59,36,0)}}
 </style>
 
 <style>
@@ -284,6 +332,66 @@ quest(L){
   return {q:`${who} buys ${n} notebooks at ${cash(p)} each and a ruler for ${cash(r)}. How much change from ${cash(M)}?`,type:'num',ans:(M-t)/100,money:1,why:`Notebooks: ${n} × ${cash(p)} = ${cash(n*p)}. Add the ruler: ${cash(t)}. Change: ${cash(M)} − ${cash(t)} = ${cash(M-t)}.`}}
 };
 
+/* ---------- extra generators for the teacher's workbook topics ---------- */
+G.sq=L=>{const f=L==0?ri(0,2):L==1?ri(1,4):ri(3,6);
+  if(f==0){const n=ri(2,L?12:10);return {q:`${n}² =`,type:'num',ans:n*n,why:`${n}² means ${n} × ${n} = ${n*n} (not ${n} × 2).`}}
+  if(f==1){const n=ri(2,L?5:4);return {q:`${n}³ =`,type:'num',ans:n**3,why:`${n}³ means ${n} × ${n} × ${n} = ${n**3}.`}}
+  if(f==2){const n=ri(3,9),b=ri(2,20);return {q:`${n}² + ${b} =`,type:'num',ans:n*n+b,why:`${n}² = ${n*n}, then + ${b} = ${n*n+b}.`}}
+  if(f==3){const a=ri(6,12),b=ri(2,a-1);return {q:`${a}² − ${b}² =`,type:'num',ans:a*a-b*b,why:`${a}² = ${a*a} and ${b}² = ${b*b}. ${a*a} − ${b*b} = ${a*a-b*b}.`}}
+  if(f==4){const n=ri(4,9),t=pick([100,150,200].filter(x=>x>n*n));return {q:`${n}² + ☐ = ${t}`,type:'num',ans:t-n*n,why:`${n}² = ${n*n}. ${t} − ${n*n} = ${t-n*n}.`}}
+  if(f==5){const lo=pick([20,30,40,50]),hi=lo+pick([40,50,60]),sqs=[];for(let i=1;i*i<=hi+30;i++)sqs.push(i*i);const ans=sqs.filter(x=>x>lo&&x<hi);
+    const opts=[...new Set([...sqs.filter(x=>x>=lo-15&&x<=hi+25),lo+ri(1,4),hi-ri(1,4)])].filter(x=>x>0).sort((a,b)=>a-b);
+    return {q:`Tap the square numbers between ${lo} and ${hi}.`,type:'select',opts,ans,why:`${ans.map(x=>`${Math.sqrt(x)}² = ${x}`).join(', ')}.`}}
+  const n=ri(5,9),A=n*n+ri(1,2*n),k=pick([6,7,8,9]),B=k*(n-1)+ri(1,k-1);
+  return {q:`Sam thinks of a whole number. Multiplied <b>by itself</b> it is <b>less than ${A}</b>. Multiplied <b>by ${k}</b> it is <b>greater than ${B}</b>. What is Sam's number?`,type:'num',ans:n,
+    why:`${n} × ${n} = ${n*n} (less than ${A}) and ${n} × ${k} = ${n*k} (more than ${B}). ${n+1} × ${n+1} = ${(n+1)**2} is too big, and ${n-1} × ${k} = ${(n-1)*k} is too small.`}};
+G.pct=L=>{const f=L==0?ri(0,2):L==1?ri(1,4):ri(2,6);
+  if(f==0||f==1){const [a,b]=f==0?pick([[1,2],[1,4],[3,4],[1,5],[2,5],[1,10],[3,10]]):pick([[3,8],[5,8],[2,7],[5,9],[4,7],[7,10],[3,5]]);const amt=b*ri(2,f?25:12);
+    return {q:`${F(a,b)} of ${fmt(amt)} =`,type:'num',ans:amt/b*a,why:`Divide by the bottom: ${fmt(amt)} ÷ ${b} = ${fmt(amt/b)}. Multiply by the top: ${fmt(amt/b)} × ${a} = ${fmt(amt/b*a)}.`}}
+  if(f==2){const d=pick([20,25,50]);let n;do{n=ri(1,d-1)}while(gcd(n,d)==d);return {q:`${F(n,d)} = ?%`,type:'num',ans:n*100/d,unit:'%',why:`Make the bottom 100: × ${100/d} top and bottom gives ${n*100/d}/100 = ${n*100/d}%.`}}
+  if(f==3){const p=pick([10,20,25,50,75,5]),amt=pick([40,60,80,120,200,240,360,400]),a=amt*p/100,how={10:'÷ 10',20:'10% × 2',25:'÷ 4',50:'half',75:'÷ 4, then × 3',5:'half of 10%'}[p];
+    return {q:`${p}% of ${amt} =`,type:'num',ans:a,why:`${p}% is ${how}: ${fmt(a)}.`}}
+  if(f==4){const p=pick([15,30,35,45]),amt=pick([20,40,60,80,120,200]),t=Math.floor(p/10),a=amt*p/100;
+    return {q:`${p}% of ${amt} =`,type:'num',ans:a,why:`10% of ${amt} = ${amt/10}${t>1?`, so ${t*10}% = ${t*amt/10}`:''}${p%10?`, and 5% = ${amt/20}`:''}. Total ${fmt(a)}.`}}
+  if(f==5){const w=ri(1,3),[a,b]=pick([[1,2],[1,4],[3,4]]),amt=b*ri(4,20);
+    return {q:`${w}${F(a,b)} × ${amt} =`,type:'num',ans:w*amt+amt/b*a,why:`${w} × ${amt} = ${w*amt}, and ${a}/${b} of ${amt} = ${amt/b*a}. ${w*amt} + ${amt/b*a} = ${w*amt+amt/b*a}.`}}
+  const P=pick([30,40,48,60,80,120])*100,pc=pick([10,20,25,50]),off=P*pc/100;
+  return {q:`A bike helmet costs ${cash(P)}. In a sale it is ${pc}% off. What is the sale price?`,type:'num',ans:(P-off)/100,money:1,k:'quest',why:`${pc}% of ${cash(P)} = ${cash(off)}. ${cash(P)} − ${cash(off)} = ${cash(P-off)}.`}};
+G.ang=L=>{const f=L==0?ri(0,3):L==1?ri(0,6):ri(2,8);
+  if(f==0){const a=ri(5,31)*5;return {q:'Find the missing angle on the straight line.',type:'num',ans:180-a,unit:'°',fig:angleFig(a),why:`Angles on a straight line add up to 180°: 180 − ${a} = ${180-a}°.`}}
+  if(f==1){const l=ri(4,15),w=ri(2,l-1);return {q:`Find the <b>perimeter</b> of a rectangle ${l} cm long and ${w} cm wide.`,type:'num',ans:2*(l+w),unit:'cm',why:`All the way round: ${l} + ${w} + ${l} + ${w} = ${2*(l+w)} cm.`}}
+  if(f==2){const l=ri(4,12),w=ri(2,9);return {q:`Find the <b>area</b> of a rectangle ${l} m long and ${w} m wide.`,type:'num',ans:l*w,unit:'m²',why:`Area = length × width: ${l} × ${w} = ${l*w} m².`}}
+  if(f==3){const h=pick([1,2,3,4,5,7,8,9,10,11]),n=Math.min(h,12-h);return {q:`This clock shows ${h} o'clock. What is the <b>smaller</b> angle between the hands?`,type:'num',ans:n*30,unit:'°',fig:clockFig(h),why:`The hands are ${n} numbers apart, and each number is 30°: ${n} × 30 = ${n*30}°.`}}
+  if(f==4){const a=ri(9,20)*10,b=ri(5,Math.min(18,(330-a)/10))*10;return {q:`Three angles meet at a point. Two of them are ${a}° and ${b}°. What is the third?`,type:'num',ans:360-a-b,unit:'°',why:`Angles around a point add up to 360°: 360 − ${a} − ${b} = ${360-a-b}°.`}}
+  if(f==5){const a=ri(30,90),b=ri(20,160-a);return {q:`A triangle has angles of ${a}° and ${b}°. What is the third angle?`,type:'num',ans:180-a-b,unit:'°',why:`Angles in a triangle add up to 180°: 180 − ${a} − ${b} = ${180-a-b}°.`}}
+  if(f==6){const m=ri(1,9)*5;return {q:`How many degrees does the minute hand turn in ${m} minutes?`,type:'num',ans:6*m,unit:'°',why:`It turns 6° every minute: ${m} × 6 = ${6*m}°.`}}
+  if(f==7){const sd=ri(3,12);return {q:`A square has a perimeter of ${4*sd} cm. What is its area?`,type:'num',ans:sd*sd,unit:'cm²',why:`Each side is ${4*sd} ÷ 4 = ${sd} cm. Area = ${sd} × ${sd} = ${sd*sd} cm².`}}
+  if(coin()){const b=ri(2,10)*2,h=ri(3,12);return {q:`A triangle has a base of ${b} cm and a height of ${h} cm. What is its area?`,type:'num',ans:b*h/2,unit:'cm²',why:`Area = ½ × base × height = ½ × ${b} × ${h} = ${b*h/2} cm².`}}
+  let rs;do{rs=Array.from({length:4},()=>[ri(3,12),ri(3,12)])}while(new Set(rs.map(r=>r[0]*r[1])).size<4);const ar=rs.map(r=>r[0]*r[1]),mx=ar.indexOf(Math.max(...ar));
+  return {q:`Which garden has the <b>largest</b> area? ${rs.map((r,i)=>`${'ABCD'[i]} is ${r[0]} m × ${r[1]} m`).join(', ')}.`,type:'choice',opts:['Garden A','Garden B','Garden C','Garden D'],ans:mx,why:`${rs.map((r,i)=>`${'ABCD'[i]} = ${ar[i]} m²`).join(', ')}. Garden ${'ABCD'[mx]} is largest.`}};
+G.eqf=L=>{const f=L==0?ri(0,2):L==1?ri(0,4):ri(2,6),[a,b]=pick([[1,2],[2,3],[3,4],[2,5],[3,5],[4,5],[5,6],[3,8],[5,8],[7,10],[4,9],[7,12]]),k=ri(2,L?9:6);
+  if(f==0)return {q:`${F(a,b)} = ${F('?',b*k)}`,type:'num',ans:a*k,why:`The bottom was multiplied by ${k} (${b} × ${k} = ${b*k}), so do the same to the top: ${a} × ${k} = ${a*k}.`};
+  if(f==1)return {q:`${F(a,b)} = ${F(a*k,'?')}`,type:'num',ans:b*k,why:`The top was multiplied by ${k} (${a} × ${k} = ${a*k}), so do the same to the bottom: ${b} × ${k} = ${b*k}.`};
+  if(f==2)return {q:`Write ${F(a*k,b*k)} in its simplest form.`,type:'frac',ans:[a,b],simp:1,why:`Divide the top and bottom by ${k}: ${a*k} ÷ ${k} = ${a}, ${b*k} ÷ ${k} = ${b}. So ${a}/${b}.`};
+  if(f<=4)return G.frac(2);
+  if(f==5){let x,y;do{x=pick([[1,2],[2,3],[3,4],[2,5],[3,5],[5,8],[3,8],[5,6],[7,10],[4,7]]);y=pick([[1,2],[2,3],[3,4],[2,5],[3,5],[5,8],[3,8],[5,6],[7,10],[4,7]])}while(x[0]*y[1]==y[0]*x[1]);
+    const m=lcm(x[1],y[1]),X=x[0]*m/x[1],Y=y[0]*m/y[1];return {q:`Which is bigger, ${F(x[0],x[1])} or ${F(y[0],y[1])}?`,type:'choice',opts:[`${x[0]}/${x[1]}`,`${y[0]}/${y[1]}`,'They are the same'],ans:X>Y?0:1,
+      why:`Make the bottoms the same (${m}): ${x[0]}/${x[1]} = ${X}/${m} and ${y[0]}/${y[1]} = ${Y}/${m}. So ${X>Y?`${x[0]}/${x[1]}`:`${y[0]}/${y[1]}`} is bigger.`}}
+  const lo=pick([[1,4],[1,3],[2,5],[3,8],[1,2],[3,5]]),hi=pick([[1,2],[2,3],[3,4],[4,5],[5,6]]);if(lo[0]*hi[1]>=hi[0]*lo[1])return G.eqf(L);
+  return {q:`Write a fraction that fits in the gap: ${F(lo[0],lo[1])} &lt; ☐ &lt; ${F(hi[0],hi[1])}`,type:'fracrange',lo,hi,ans:[lo[0]+hi[0],lo[1]+hi[1]],why:`Any fraction between them works. One way: make the bottoms the same and pick a top in between. For example ${lo[0]+hi[0]}/${lo[1]+hi[1]}.`}};
+/* the 10 topics on the teacher's workbook cover sheet */
+const WBS=[
+ {t:'Place value and negative numbers',ic:'±',g:L=>coin()?{k:'pv',...G.pv(L)}:{k:'neg',...G.neg(L)}},
+ {t:'Adding and subtracting',ic:'+ −',g:L=>({k:'add',...G.add(L)})},
+ {t:'Multiplying and dividing',ic:'× ÷',g:L=>coin()?{k:'mul',...G.mul(L)}:{k:'div',...G.div(L)}},
+ {t:'Square and cube numbers',ic:'x²',g:L=>({k:'facts',...G.sq(L)})},
+ {t:'Multiples, factors and primes',ic:'F',g:L=>({k:'facts',...G.facts(L)})},
+ {t:'Equivalent fractions',ic:'½',g:L=>({k:'frac',...G.eqf(L)})},
+ {t:'Fractions of amounts and percentages',ic:'%',g:L=>({k:'frac',...G.pct(L)})},
+ {t:'Decimals and rounding',ic:'0.5',g:L=>({k:'dec',...G.dec(L)})},
+ {t:'Time and measures',ic:'h:m',g:L=>({k:'meas',...G.meas(L)})},
+ {t:'Angles, perimeter and area',ic:'∠',g:L=>({k:'meas',...G.ang(L)})}];
+const RATES=['Tricky','Getting there','Confident'],RCOLS=['var(--red)','var(--org)','var(--grn)'];
 /* ---------- revision sets: the home-learning workbook and practice set 2 ---------- */
 const angleFig=(a,lab)=>{const x=150,y=112,r=95,ex=x+r*Math.cos(a*Math.PI/180),ey=y-r*Math.sin(a*Math.PI/180),m=a/2*Math.PI/180,n=(180+a)/2*Math.PI/180;
   return `<svg class="qfig" viewBox="0 0 300 130" role="img" aria-label="A straight line with a ray: one angle is ${a} degrees"><line x1="20" y1="${y}" x2="280" y2="${y}" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><line x1="${x}" y1="${y}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
@@ -535,7 +643,71 @@ const stars=()=>Object.values(S.starsBy||{}).reduce((a,x)=>a+x,0);
 const pct=k=>{const [r,t]=st(k);return t?Math.round(r/t*100):null};
 const recLevel=()=>{const h=S.rounds.filter(r=>r.mode=='heat');const l=h[h.length-1];if(!l)return 0;if(l.score==l.total)return Math.min(2,l.level+1);if(l.score<=5)return Math.max(0,l.level-1);return l.level};
 const best=(sid,i)=>{let b=null;for(const r of S.rounds)if(r.mode=='set'&&r.set==sid&&r.sec==i)b=Math.max(b??0,r.score);return b};
-const rlabel=r=>r.label||(r.mode=='heat'?LV[r.level].n+' round':r.mode=='set'?`${SETN[r.set]?.name||'Revision'}: ${r.sec+1}. ${SETN[r.set]?.sections[r.sec]?.t||''}`:'Fix-it: '+TN[r.topic]);
+const rateOf=i=>{let v=null,at=-1;for(const r of S.rounds)if(r.mode=='rate'&&r.sec==i&&(r.at||0)>at){at=r.at||0;v=r.val}return v};
+const playR=()=>S.rounds.filter(r=>r.mode!='rate');
+const rlabel=r=>r.label||(r.mode=='wbp'?`Workbook topic: ${WBS[r.sec]?.t||''}`:r.mode=='heat'?LV[r.level].n+' round':r.mode=='boss'?`Boss: ${SETN[r.set]?.name||'Revision'} (${r.won?'won':'lost'})`:r.mode=='set'?`${SETN[r.set]?.name||'Revision'}: ${r.sec+1}. ${SETN[r.set]?.sections[r.sec]?.t||''}`:'Fix-it: '+TN[r.topic]);
+/* ---------- game layer: ranks, streaks, badges, boss battles (all worked out from synced rounds, days and stars) ---------- */
+const RANKS=[[0,'Chilli Seed'],[30,'Sprout'],[100,'Green Chilli'],[200,'Jalapeño'],[350,'Red Chilli'],[550,"Bird's Eye"],[800,'Scotch Bonnet'],[1200,'Ghost Pepper'],[1800,"Dragon's Breath"]];
+const RCOL=['#9a7b4f','#7cc36b','#2c9a45','#3f7d24','#e23b24','#c2183a','#f07a12','#7a3cc7','#231815'];
+const rankOf=n=>{let i=0;while(i+1<RANKS.length&&n>=RANKS[i+1][0])i++;return {i,name:RANKS[i][1],lo:RANKS[i][0],hi:RANKS[i+1]?RANKS[i+1][0]:null,next:RANKS[i+1]?RANKS[i+1][1]:null}};
+const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const weekId=d=>{const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return dkey(x)};
+/* a streak may skip one missed day per week (the streak saver) */
+const streakEnding=(end,set)=>{let d=new Date(end),n=0,saved=0;const used=new Set();
+  for(let k=0;k<500;k++){if(set.has(dkey(d))){n++;d.setDate(d.getDate()-1);continue}
+    const p=new Date(d);p.setDate(p.getDate()-1);const w=weekId(d);
+    if(n>0&&set.has(dkey(p))&&!used.has(w)){used.add(w);saved++;d=p;continue}break}
+  return {n,saved}};
+const streakInfo=()=>{const set=new Set(S.days||[]),t=new Date(),k=dkey(t),done=set.has(k);if(done)return {...streakEnding(t,set),done};
+  const s2=new Set(set);s2.add(k);const r=streakEnding(t,s2);return {n:Math.max(0,r.n-1),saved:r.saved,done}};
+const maxStreak=()=>{const set=new Set(S.days||[]);let m=0;for(const k of set){const [y,mo,da]=k.split('-').map(Number);m=Math.max(m,streakEnding(new Date(y,mo-1,da),set).n)}return m};
+const wonR=r=>r.mode=='boss'&&r.won;
+const BADGES=[
+ ['first','First flame','Finish your first round',()=>playR().some(r=>r.mode!='paper'),'1'],
+ ['wball','Workbook explorer','Practise all 10 workbook topics',()=>new Set(S.rounds.filter(r=>r.mode=='wbp').map(r=>r.sec)).size>=10,'10T'],
+ ['conf','Confident!','Rate a workbook topic Confident',()=>WBS.some((_,i)=>rateOf(i)===2),'C'],
+ ['conf10','All confident','Rate all 10 workbook topics Confident',()=>WBS.every((_,i)=>rateOf(i)===2),'CC'],
+ ['ten','Perfect 10','Get 10/10 in a chilli round',()=>S.rounds.some(r=>r.mode=='heat'&&r.score==r.total),'10'],
+ ['med','Turning up the heat','Score 8 or more on Medium',()=>S.rounds.some(r=>r.mode=='heat'&&r.level==1&&r.score>=8),'M'],
+ ['hot','Hot stuff','Score 8 or more on Hot',()=>S.rounds.some(r=>r.mode=='heat'&&r.level==2&&r.score>=8),'H'],
+ ['fire','Fire breather','Get 10/10 on Hot',()=>S.rounds.some(r=>r.mode=='heat'&&r.level==2&&r.score==r.total),'H10'],
+ ['s3','On a roll','Practise 3 days in a row',()=>maxStreak()>=3,'3'],
+ ['s7','Week warrior','Practise 7 days in a row',()=>maxStreak()>=7,'7'],
+ ['s14','Unstoppable','Practise 14 days in a row',()=>maxStreak()>=14,'14'],
+ ['facts','Factor finder','Get 20 number-facts questions right',()=>st('facts')[0]>=20,'×'],
+ ['neg','Below zero','Get 20 negatives questions right',()=>st('neg')[0]>=20,'−'],
+ ['quest','Money master','Get 20 money questions right',()=>st('quest')[0]>=20,'$'],
+ ['frac','Fraction friend','Get 20 fractions questions right',()=>st('frac')[0]>=20,'½'],
+ ['fixit','Fixer','Get 8/8 in a fix-it round',()=>S.rounds.some(r=>r.mode=='fix'&&r.score==r.total),'8'],
+ ['sec','Section star','Full marks in a revision section',()=>S.rounds.some(r=>r.mode=='set'&&r.score==r.total),'✓'],
+ ['set','Set champion','Full marks in every section of a set',()=>SETS.some(x=>x.sections.every((y,i)=>best(x.id,i)===y.qs.length)),'★'],
+ ['boss','Dragon slayer','Beat a Chilli Dragon',()=>S.rounds.some(wonR),'D'],
+ ['boss3','Dragon tamer','Beat the dragon in 3 different sets',()=>new Set(S.rounds.filter(wonR).map(r=>r.set)).size>=3,'3D'],
+ ['c100','Century','Earn 100 stars',()=>stars()>=100,'100'],
+ ['c500','Star collector','Earn 500 stars',()=>stars()>=500,'500']];
+const earned=()=>BADGES.filter(b=>{try{return b[3]()}catch(e){return false}}).map(b=>b[0]);
+const medal=(g,on,sz=56)=>`<svg viewBox="0 0 64 72" width="${sz}" height="${Math.round(sz*72/64)}" aria-hidden="true"><path d="M20 40 12 70 24 63 30 72 34 44Z" fill="${on?'#e23b24':'var(--line)'}"/><path d="M44 40 52 70 40 63 34 72 30 44Z" fill="${on?'#c62d1a':'var(--line)'}"/><circle cx="32" cy="28" r="24" fill="${on?'#ffc21a':'var(--soft)'}" stroke="${on?'#e0a000':'var(--line)'}" stroke-width="3"/><circle cx="32" cy="28" r="17" fill="none" stroke="${on?'#fff3c4':'var(--line)'}" stroke-width="2"/><text x="32" y="${g.length>2?34:36}" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="${g.length>2?15:g.length>1?19:22}" fill="${on?'#7a4a00':'var(--mute)'}">${g}</text></svg>`;
+const badgeCard=(id,on)=>{const b=BADGES.find(x=>x[0]==id);return `<div class="bcard${on?' on':''}">${medal(b[4],on)}<b>${b[1]}</b><small>${b[2]}</small></div>`};
+const flame=on=>`<svg viewBox="0 0 24 30" width="26" height="32" aria-hidden="true"><path d="M12 1C14 8 21 11 21 19a9 9 0 0 1-18 0c0-5 4-7 4-12 3 2 4 5 4 7 2-3 1-8 1-13z" fill="${on?'#f07a12':'var(--line)'}"/><path d="M12 14c1 3 5 4 5 8a5 5 0 0 1-10 0c0-3 2-4 2-6 1 1 2 2 2 3 1-2 1-3 1-5z" fill="${on?'#ffc21a':'var(--soft)'}"/></svg>`;
+const rankStrip=()=>{const n=stars(),r=rankOf(n),sk=streakInfo(),ne=earned().length;
+  return `<div class="me"><div class="rank"><svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><use href="#chilli" fill="${RCOL[r.i]}"/></svg><div class="rk-t"><b>${r.name}</b><div class="bar"><i style="width:${r.hi?Math.round((n-r.lo)/(r.hi-r.lo)*100):100}%;background:${RCOL[r.i]}"></i></div><small>${r.hi?`${r.hi-n} stars to ${r.next}`:'Top rank!'}</small></div></div>
+  <div class="stk">${flame(sk.n>0)}<div><b>${sk.n}-day streak</b><small>${sk.done?'Done today':sk.n?'Play today to keep it':'Play today to start one'}${sk.saved?' · saver used':''}</small></div></div>
+  <button class="bbtn" data-view="badges">${medal('★',ne>0,30)}<span><b>${ne}/${BADGES.length}</b><small>badges</small></span></button></div>`};
+const BHP=8;
+const dragonSVG=`<svg class="dragon" viewBox="0 0 220 170" aria-hidden="true"><g class="fire"><path d="M50 96 C30 80 12 98 2 84 C8 112 32 116 52 106Z" fill="#ffc21a"/><path d="M50 99 C36 92 22 102 14 96 C22 110 38 110 52 104Z" fill="#f07a12"/></g>
+ <path d="M168 124 C196 130 206 104 212 90" fill="none" stroke="#c62d1a" stroke-width="10" stroke-linecap="round"/><path d="M204 92 l12 -12 l0 16z" fill="#2c9a45"/>
+ <path d="M120 78 L146 22 L164 70Z" fill="#f07a12"/><path d="M136 80 L182 38 L176 86Z" fill="#ff9a3c"/>
+ <ellipse cx="138" cy="114" rx="52" ry="40" fill="#e23b24"/><ellipse cx="130" cy="124" rx="30" ry="24" fill="#ffb199"/>
+ <rect x="110" y="140" width="16" height="22" rx="6" fill="#c62d1a"/><rect x="150" y="140" width="16" height="22" rx="6" fill="#c62d1a"/>
+ <circle cx="80" cy="86" r="32" fill="#e23b24"/><path d="M68 60 l-8 -22 l18 14z M94 58 l8 -22 l-18 14z" fill="#ffc21a"/>
+ <path d="M80 56 c0 -14 12 -20 20 -14 c-8 0 -12 5 -12 13z" fill="#2c9a45"/>
+ <ellipse cx="62" cy="98" rx="16" ry="12" fill="#ff7a5c"/><circle cx="55" cy="96" r="2.5" fill="#7a1a10"/><circle cx="65" cy="94" r="2.5" fill="#7a1a10"/>
+ <circle cx="88" cy="78" r="9" fill="#fff"/><circle cx="85" cy="79" r="5" fill="#231815"/><circle cx="83.5" cy="77" r="1.6" fill="#fff"/><path d="M77 66 l20 5" stroke="#7a1a10" stroke-width="3" stroke-linecap="round"/></svg>`;
+const miniD='<svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true"><path d="M10 13 6 2 16 9z M30 13 34 2 24 9z" fill="#ffc21a"/><circle cx="20" cy="23" r="13" fill="#ffb199"/><circle cx="15" cy="21" r="3" fill="#231815"/><circle cx="25" cy="21" r="3" fill="#231815"/><path d="M14 29q6 4 12 0" stroke="#7a1a10" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const heart=on=>`<svg viewBox="0 0 24 22" width="26" height="24" aria-hidden="true"><path d="M12 21C-6 9 3-3 12 5c9-8 18 4 0 16z" fill="${on?'#e23b24':'var(--line)'}"/></svg>`;
+const arena=()=>`<div class="arena" id="arena"><div class="bossbar"><b>Chilli Dragon</b><div class="hp" role="img" aria-label="Dragon health ${Math.max(0,R.bhp)} of ${BHP}"><i style="width:${Math.max(0,R.bhp)/BHP*100}%"></i></div><span class="hpn">${Math.max(0,R.bhp)}/${BHP}</span></div>${dragonSVG}
+  <div class="me2" aria-label="Your hearts ${R.php} of 3"><span>You</span>${[0,1,2].map(i=>heart(i<R.php)).join('')}${R.combo>=2?`<span class="combo">${R.combo} in a row${R.combo>=2?' · next hit ×2':''}</span>`:''}</div></div>`;
+let PRE={b:[],k:0};
 const weakest=()=>TOP.map(([k])=>k).sort((a,b)=>(pct(a)??101)-(pct(b)??101)||st(b)[1]-st(a)[1]);
 
 /* ---------- views ---------- */
@@ -546,9 +718,10 @@ const LESS={facts:['Factors vs multiples','var(--red)','F'],neg:['Negative numbe
 function home(){
   R=null;CUR='home';$('#stars').textContent=stars();const rl=recLevel();const w=weakest().slice(0,3);
   const d=new Date(),days=[];for(let i=6;i>=0;i--){const x=new Date(d);x.setDate(d.getDate()-i);const k=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');days.push([k,'SMTWTFS'[x.getDay()]])}
-  const last=S.rounds[S.rounds.length-1];
+  const PL=playR(),last=PL[PL.length-1];
   app.innerHTML=`<h1 class="hello">Hi Alisa! Pick your heat.</h1>
   <p class="sub">10 questions, one from each topic, just like your homework sheet. Do your working on paper.</p>
+  ${rankStrip()}
   <div class="heat">${LV.map((l,i)=>`<button class="lvl${i==rl?' rec':''}" data-lv="${i}">${i==rl?'<span class="tag">Try this one</span>':''}
     <svg viewBox="0 0 64 64" aria-hidden="true">${Array.from({length:i+1},(_,j)=>`<use href="#chilli" fill="${l.c}" transform="translate(${(j-i/2)*12} ${j%2?4:0}) scale(${i?0.9:1})" transform-origin="32 32"/>`).join('')}</svg>
     <b style="color:${l.c}">${l.n}</b><small>${l.s}</small></button>`).join('')}</div>
@@ -559,6 +732,9 @@ function home(){
       return `<button class="row" data-set="${st.id}"><span class="lesson-ico" style="background:${st.id=='wb'?'var(--red)':st.id=='s2'?'var(--org)':'var(--grn)'}">${ic}</span><span class="nm">${st.name}<div class="note" style="margin:0;font-weight:500">${st.sub}</div><div class="bar"><i style="width:${d/n*100}%;background:var(--grn)"></i></div></span><span class="pct">${d}/${n}</span></button>`};
       return ord.slice(0,4).map(row).join('')+(ord.length>4?`<details class="older"><summary>Older sets (${ord.length-4})</summary>${ord.slice(4).map(row).join('')}</details>`:'')})()}
   </section>
+  <section class="panel" style="margin-top:16px"><h2>Workbook topics</h2><p>The 10 topics from your teacher's workbook. Fresh questions every time. After each round, say how it went, just like on the sheet.</p>
+    <div class="wbgrid">${WBS.map((w,i)=>{const r=rateOf(i);return `<button class="row" data-wbp="${i}"><span class="wbic">${w.ic}</span><span class="nm">${w.t}</span><span class="rchip" style="${r==null?'':`background:${RCOLS[r]};color:#fff;border-color:${RCOLS[r]}`}">${r==null?'Not rated':RATES[r]}</span></button>`}).join('')}</div>
+    <p class="note">The fixed questions from the workbook itself are under Revision sets, in Maths workbook.</p></section>
   <div class="cols">
     <section class="panel"><h2>Fix-it practice</h2><p>8 questions on one topic. Your trickiest topics are at the top.</p>
       ${w.map(k=>`<button class="row" data-fix="${k}"><span class="nm">${TN[k]}<div class="bar"><i style="width:${pct(k)??0}%;background:${barCol(pct(k))}"></i></div></span><span class="pct">${pct(k)==null?'new':pct(k)+'%'}</span></button>`).join('')}
@@ -574,7 +750,18 @@ function setView(id){
   app.innerHTML=`<div class="qtop"><button class="x" data-view="home" aria-label="Back">‹</button><h2 style="font-size:30px">${st.name}</h2></div>
   <p class="sub">${st.sub}. Each section starts with a Remember tip.</p>
   <div class="panel">${st.sections.map((x,i)=>{const b=best(id,i),n=x.qs.length,full=b===n;
-    return `<button class="row" data-sec="${i}" data-sid="${id}"><span class="lesson-ico" style="background:${full?'var(--grn)':b==null?'var(--soft)':'var(--org)'};color:${b==null?'var(--ink)':'#fff'}">${full?'✓':i+1}</span><span class="nm">${x.t}<div class="note" style="margin:0;font-weight:500">${n} questions</div></span><span class="pct">${b==null?'':b+'/'+n}</span></button>`}).join('')}</div>`;
+    return `<button class="row" data-sec="${i}" data-sid="${id}"><span class="lesson-ico" style="background:${full?'var(--grn)':b==null?'var(--soft)':'var(--org)'};color:${b==null?'var(--ink)':'#fff'}">${full?'✓':i+1}</span><span class="nm">${x.t}<div class="note" style="margin:0;font-weight:500">${n} questions</div></span><span class="pct">${b==null?'':b+'/'+n}</span></button>`}).join('')}</div>
+  <div class="panel" style="margin-top:12px"><button class="row bossrow" data-boss="${id}"><span class="lesson-ico" style="background:var(--red);padding:2px">${miniD}</span><span class="nm">Boss battle: Chilli Dragon<div class="note" style="margin:0;font-weight:500">Mixed questions from this whole set. Knock its 8 health points down before your 3 hearts run out. 3 right in a row hits twice as hard.</div></span><span class="pct">${S.rounds.some(r=>wonR(r)&&r.set==id)?'Beaten':''}</span></button></div>`;
+}
+
+function badges(){
+  CUR='badges';const e=new Set(earned()),r=rankOf(stars());
+  app.innerHTML=`<div class="qtop"><button class="x" data-view="home" aria-label="Back">‹</button><h2 style="font-size:30px">Badges and ranks</h2></div>
+  ${rankStrip()}
+  <section class="panel"><h2>Chilli ranks</h2><p>Every star moves you up the heat scale.</p><div class="ranks">${RANKS.map(([n,nm],i)=>`<div class="rk${i<=r.i?' on':''}${i==r.i?' cur':''}"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><use href="#chilli" fill="${i<=r.i?RCOL[i]:'var(--line)'}"/></svg><b>${nm}</b><small>${n} stars</small></div>`).join('')}</div></section>
+  <p class="sub" style="margin:16px 0 10px">${e.size} of ${BADGES.length} badges earned.</p>
+  <div class="bgrid">${BADGES.map(b=>badgeCard(b[0],e.has(b[0]))).join('')}</div>
+  <p class="note">Streak saver: if you miss one day, your streak carries on, once a week.</p>`;
 }
 
 function topics(){
@@ -583,7 +770,12 @@ function topics(){
 }
 
 function start(mode,arg){
-  CUR='round';
+  CUR='round';PRE={b:earned(),k:rankOf(stars()).i};
+  if(mode=='wbp'){const r=rateOf(arg),L=r==null?recLevel():r;const w=WBS[arg];
+    const qs=Array.from({length:8},(_,i)=>w.g(Math.min(2,i<5?L:L+1)));
+    R={mode,level:L,sec:arg,title:w.t,qs,i:0,res:[],inp:'',fr:['',''],fa:0,sel:[],ord:[],ch:null,done:false};return question()}
+  if(mode=='boss'){const st=SETN[arg],pool=[];st.sections.forEach(sec=>sec.qs.forEach(q=>pool.push({k:sec.k,...q})));
+    R={mode,level:0,set:arg,pool,qs:shuffle(pool),i:0,res:[],bhp:BHP,php:3,combo:0,over:false,inp:'',fr:['',''],fa:0,sel:[],ord:[],ch:null,done:false};return question()}
   let qs;
   if(mode=='heat')qs=TOP.map(([k])=>({k,...G[k](arg)}));
   else if(mode=='set'){const sec=SETN[arg.s].sections[arg.i];qs=sec.qs.map(q=>({k:sec.k,...q}));
@@ -604,10 +796,11 @@ function question(){
   if(q.type=='order')body=`<div class="chips" id="chips">${q.opts.map((o,j)=>`<button class="chip" data-j="${j}">${olab(o,j)}</button>`).join('')}</div><div class="slots" id="slots" aria-label="Your order"></div><p class="hint">Tap the numbers in order. Tap one in the bottom row to take it back.</p>`;
   const pad=q.type=='num'||q.type=='frac'||q.type=='fracrange';
   app.innerHTML=`<div class="qtop"><button class="x" data-view="home" aria-label="Stop">×</button>
-    <div class="dots">${R.qs.map((_,j)=>`<i class="${j<R.i?(R.res[j]?'r':'w'):j==R.i?'cur':''}"></i>`).join('')}</div>
-    <span class="lvchip" style="background:${R.mode=='heat'?L.c:'var(--ink)'};${R.mode=='heat'?'':'color:var(--bg)'}">${R.mode=='heat'?L.n:R.mode=='set'?'Revision':'Fix-it'}</span></div>
+    ${R.mode=='boss'?'<div style="flex:1"></div>':`<div class="dots">${R.qs.map((_,j)=>`<i class="${j<R.i?(R.res[j]?'r':'w'):j==R.i?'cur':''}"></i>`).join('')}</div>`}
+    <span class="lvchip" style="background:${R.mode=='heat'?L.c:R.mode=='boss'?'var(--red)':'var(--ink)'};${R.mode=='heat'||R.mode=='boss'?'':'color:var(--bg)'}">${R.mode=='heat'?L.n:R.mode=='set'?'Revision':R.mode=='boss'?'Boss battle':R.mode=='wbp'?'Workbook':'Fix-it'}</span></div>
+  ${R.mode=='boss'?arena():''}
   ${R.tip?`<details class="tipbox"${R.i==0?' open':''}><summary>Remember</summary><p>${R.tip}</p></details>`:''}
-  <div class="card"><div class="meta"><span class="qn">${R.i+1}</span><span class="tp">${R.mode=='set'?R.title:TN[q.k]}</span></div>
+  <div class="card"><div class="meta"><span class="qn">${R.i+1}</span><span class="tp">${R.mode=='set'||R.mode=='wbp'?R.title:R.mode=='boss'?SETN[R.set].name:TN[q.k]}</span></div>
     <p class="qt">${q.q}</p>${q.fig||''}${q.hint?`<p class="hint">${q.hint}</p>`:''}${body}</div>
   ${pad?`<div class="pad" id="pad">${['7','8','9','⌫','4','5','6',q.type!='num'?'⇅':'−','1','2','3',q.type!='num'?'':'.'].map(k=>k?`<button data-k="${k}" aria-label="${k=='⌫'?'Delete':k=='⇅'?'Switch top and bottom':k}">${k}</button>`:'<span></span>').join('')}<button data-k="0" class="w2">0</button><button data-k="C" class="w2" aria-label="Clear">Clear</button></div>`:''}
   <div id="fb"></div><button class="btn go" id="go">Check</button>
@@ -637,24 +830,30 @@ function check(){
   if(q.type=='select'){if(!R.sel.length)return;const s=R.sel.slice().sort((a,b)=>a-b);ok=s.length==q.ans.length&&s.every((x,j)=>x==q.ans[j])}
   if(q.type=='order'){if(R.ord.length<q.opts.length)return;ok=R.ord.every((j,p)=>q.opts[j]==q.ans[p])}
   R.done=true;R.res[R.i]=ok;const mine=S.statsBy[DEV]||(S.statsBy[DEV]={});const s2=mine[q.k]||(mine[q.k]=[0,0]);s2[1]++;if(ok){s2[0]++;S.starsBy[DEV]=(S.starsBy[DEV]||0)+1}save();$('#stars').textContent=stars();
+  let bmsg='';if(R.mode=='boss'){if(ok){R.combo++;const dmg=R.combo>=3?2:1;R.bhp-=dmg;bmsg=R.bhp<=0?'The dragon is beaten!':dmg>1?'Critical hit! The dragon loses 2.':'Hit! The dragon loses 1.'}else{R.combo=0;R.php--;bmsg=R.php<=0?'The dragon breathes fire... no hearts left.':'The dragon breathes fire! You lose a heart.'}
+    R.over=R.bhp<=0||R.php<=0;const a=$('#arena');if(a){a.outerHTML=arena();const b2=$('#arena');b2.classList.add(ok?'hit':'burn');if(R.bhp<=0)b2.classList.add('dead')}}
   const extra=q.type=='frac'&&!q.simp&&ok&&gcd(+R.fr[0],+R.fr[1])>1?` You can simplify it to ${+R.fr[0]/gcd(+R.fr[0],+R.fr[1])}/${+R.fr[1]/gcd(+R.fr[0],+R.fr[1])}.`:'';
-  $('#fb').innerHTML=`<div class="fb ${ok?'r':'w'}"><h3>${ok?pick(['Yes! Spot on.','Brilliant!','Nailed it!','Correct!']):'Not quite.'}</h3>${ok?'':`<p style="margin:0 0 6px">The answer is <b>${ansText(q)}</b>.</p>`}<p style="margin:0">${q.why}${extra}</p></div>`;
-  const g=$('#go');g.textContent=R.i<R.qs.length-1?'Next question':'See my score';g.dataset.next='1';
-  document.querySelectorAll('.dots i')[R.i].className=ok?'r':'w';
+  $('#fb').innerHTML=`<div class="fb ${ok?'r':'w'}"><h3>${ok?pick(['Yes! Spot on.','Brilliant!','Nailed it!','Correct!']):'Not quite.'}</h3>${bmsg?`<p style="margin:0 0 6px;font-weight:800">${bmsg}</p>`:''}${ok?'':`<p style="margin:0 0 6px">The answer is <b>${ansText(q)}</b>.</p>`}<p style="margin:0">${q.why}${extra}</p></div>`;
+  const g=$('#go');g.textContent=R.mode=='boss'?(R.over?'See the result':'Next question'):R.i<R.qs.length-1?'Next question':'See my score';g.dataset.next='1';
+  const dt=document.querySelectorAll('.dots i')[R.i];if(dt)dt.className=ok?'r':'w';
   if(q.type=='select'||q.type=='pick')document.querySelectorAll('#chips .chip').forEach(c=>{if(q.ans.includes(+c.dataset.o))c.classList.add('good')});
   if(q.type=='choice')document.querySelectorAll('#chips .chip')[q.ans].classList.add('good');
   $('#fb').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 
 function finish(){
-  const sc=R.res.filter(Boolean).length,tot=R.qs.length;const t=today();if(!S.days.includes(t))S.days.push(t);S.days=S.days.slice(-90);
-  if(sc==tot)S.starsBy[DEV]=(S.starsBy[DEV]||0)+5;R.rid=Date.now().toString(36)+'-'+DEV;const rec={id:R.rid,at:Date.now(),date:t,mode:R.mode,level:R.level,topic:R.topic||null,score:sc,total:tot};if(R.mode=='set'){rec.set=R.set;rec.sec=R.sec}S.rounds.push(rec);S.rounds=S.rounds.slice(-300);save();$('#stars').textContent=stars();
-  const msg=sc==tot?(R.mode=='set'?'Full marks! This section gets a tick.':R.mode=='heat'&&R.level<2?`Perfect! Go hotter next time: try ${LV[R.level+1].n}.`:'Perfect score! +5 bonus stars.'):sc>=tot*.7?'Great work! Look at the red ones and try them again.':'Good effort. A fix-it round on your trickiest topic will help.';
-  app.innerHTML=`<div class="res"><p class="sub" style="margin:6px 0">${R.mode=='heat'?LV[R.level].n+' round':R.mode=='set'?`${SETN[R.set].name}: ${R.sec+1}. ${R.title}`:'Fix-it: '+TN[R.topic]}</p><div class="big">${sc}/${tot}</div><h2 style="font-size:26px;margin:8px 0 0">${msg}</h2></div>
-  <div class="rv">${R.qs.map((q,j)=>`<div><span class="mk" style="background:${R.res[j]?'var(--ok)':'var(--bad)'}">${R.res[j]?'✓':'✗'}</span>${j+1}. ${TN[q.k]}</div>`).join('')}</div>
+  const boss=R.mode=='boss',win=boss&&R.bhp<=0;
+  const sc=R.res.filter(Boolean).length,tot=boss?R.res.length:R.qs.length;const t=today();if(!S.days.includes(t))S.days.push(t);S.days=S.days.slice(-90);
+  if(boss?win:sc==tot)S.starsBy[DEV]=(S.starsBy[DEV]||0)+(boss?10:5);R.rid=Date.now().toString(36)+'-'+DEV;const rec={id:R.rid,at:Date.now(),date:t,mode:R.mode,level:R.level,topic:R.topic||null,score:sc,total:tot};if(R.mode=='set'){rec.set=R.set;rec.sec=R.sec}if(boss){rec.set=R.set;rec.won=win}if(R.mode=='wbp')rec.sec=R.sec;S.rounds.push(rec);S.rounds=S.rounds.slice(-300);save();$('#stars').textContent=stars();
+  const nb=earned().filter(x=>!PRE.b.includes(x)),rk=rankOf(stars()),up=rk.i>PRE.k;
+  const msg=boss?(win?'You beat the Chilli Dragon! +10 bonus stars.':'The dragon won this time. Every right answer still earned you a star. Try again!'):sc==tot?(R.mode=='set'?'Full marks! This section gets a tick.':R.mode=='heat'&&R.level<2?`Perfect! Go hotter next time: try ${LV[R.level+1].n}.`:'Perfect score! +5 bonus stars.'):sc>=tot*.7?'Great work! Look at the red ones and try them again.':'Good effort. A fix-it round on your trickiest topic will help.';
+  app.innerHTML=`<div class="res"><p class="sub" style="margin:6px 0">${R.mode=='wbp'?'Workbook topic: '+R.title:boss?'Boss battle: '+SETN[R.set].name:R.mode=='heat'?LV[R.level].n+' round':R.mode=='set'?`${SETN[R.set].name}: ${R.sec+1}. ${R.title}`:'Fix-it: '+TN[R.topic]}</p>${boss?`<div class="big" style="font-size:clamp(52px,12vw,80px)">${win?'Victory!':'So close!'}</div><p class="sub" style="margin:4px 0 0">${sc} right out of ${tot}</p>`:`<div class="big">${sc}/${tot}</div>`}<h2 style="font-size:26px;margin:8px 0 0">${msg}</h2></div>
+  ${up?`<div class="rankup">Rank up! You are now a <b>${rk.name}</b>.</div>`:''}${nb.length?`<div class="newb"><h3>New badge${nb.length>1?'s':''}!</h3><div class="bgrid">${nb.map(id=>badgeCard(id,true)).join('')}</div></div>`:''}
+  <div class="rv">${R.res.map((ok,j)=>`<div><span class="mk" style="background:${ok?'var(--ok)':'var(--bad)'}">${ok?'✓':'✗'}</span>${j+1}. ${TN[R.qs[j].k]}</div>`).join('')}</div>
+  ${R.mode=='wbp'?`<p style="text-align:center;font-weight:800;margin:0">How did it go?</p><div class="rate">${RATES.map((x,i)=>`<button data-rate="${i}">${x}</button>`).join('')}</div>`:''}
   ${R.mode=='heat'?`<p style="text-align:center;font-weight:800;margin:0">How spicy did it feel?</p><div class="feel">${['Too mild','Just right','Too hot!'].map(f=>`<button data-feel="${f}">${f}</button>`).join('')}</div>`:''}
-  <div class="links" style="justify-content:center"><button class="btn" data-again="1">${R.mode=='set'?'Try again':'Play again'}</button>${R.mode=='set'&&R.sec<SETN[R.set].sections.length-1?`<button class="btn" data-sec="${R.sec+1}" data-sid="${R.set}">Next section</button>`:''}${R.mode=='set'?`<button class="btn alt" data-set="${R.set}">All sections</button>`:''}<button class="btn alt" data-view="home">Home</button></div>`;
-  if(sc==tot)confetti();
+  <div class="links" style="justify-content:center"><button class="btn" data-again="1">${boss?'Fight again':R.mode=='set'?'Try again':'Play again'}</button>${R.mode=='set'&&R.sec<SETN[R.set].sections.length-1?`<button class="btn" data-sec="${R.sec+1}" data-sid="${R.set}">Next section</button>`:''}${R.mode=='set'||boss?`<button class="btn alt" data-set="${R.set}">All sections</button>`:''}<button class="btn alt" data-view="home">Home</button></div>`;
+  if((boss?win:sc==tot)||nb.length||up)confetti();
 }
 function confetti(){const c=document.createElement('div');c.className='conf';const cols=['#e23b24','#ffc21a','#2c9a45','#f07a12','#3b82f6'];
   c.innerHTML=Array.from({length:44},()=>`<i style="left:${ri(0,100)}%;background:${pick(cols)};animation-delay:${Math.random()*.8}s"></i>`).join('');document.body.appendChild(c);setTimeout(()=>c.remove(),3800)}
@@ -684,7 +883,7 @@ function lesson(k){
 }
 
 function progress(){
-  CUR='progress';const rs=S.rounds.slice(-12).reverse();
+  CUR='progress';const rs=playR().slice(-12).reverse();
   app.innerHTML=`<div class="qtop"><button class="x" data-view="home" aria-label="Back">‹</button><h2 style="font-size:30px">My progress</h2></div>
   <div class="cols"><section class="panel"><h2>Topics</h2><p>Share of questions right so far.</p>
     ${TOP.map(([k,n])=>{const [r,t]=st(k);return `<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;gap:8px"><b>${n}</b><span class="pct" style="white-space:nowrap">${r}/${t}</span></div><div class="bar"><i style="width:${pct(k)??0}%;background:${barCol(pct(k))}"></i></div></div>`}).join('')}</section>
@@ -700,7 +899,7 @@ function progress(){
 const SY={st:'off',msg:''};let fb=null,unsub=null,pushT=null;
 const fmtCode=c=>(c.match(/.{1,5}/g)||[]).join('-');
 const newCode=()=>{const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint32Array(20));let s='';for(const x of r)s+=A[x%A.length];return s};
-const refresh=()=>{$('#stars').textContent=stars();if(R)return;if(CUR=='home'||CUR=='progress')({home,progress}[CUR])();else if(CUR=='set')setView(CURSET)};
+const refresh=()=>{$('#stars').textContent=stars();if(R)return;if(CUR=='home'||CUR=='progress'||CUR=='badges')({home,progress,badges}[CUR])();else if(CUR=='set')setView(CURSET)};
 const SYL={off:['Off','var(--line)'],connecting:['Connecting…','var(--yel)'],ok:['Up to date','var(--ok)'],offline:['Offline: will sync when back online','var(--org)'],error:['Problem syncing','var(--bad)']};
 function drawSync(){
   const d=$('#sdot');const fam=lsGet(FK);if(d){d.style.background=fam?SYL[SY.st][1]:'transparent';d.title='Sync: '+(fam?SYL[SY.st][0]:'off')}
@@ -738,7 +937,7 @@ window.addEventListener('online',()=>{if(lsGet(FK)&&SY.st!='ok')syncStart()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&lsGet(FK)&&SY.st!='ok'&&SY.st!='connecting')syncStart()});
 document.addEventListener('submit',e=>{if(e.target.id!='joinf')return;e.preventDefault();const c=($('#joinc').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
   if(c.length!=20){SY.msg='A family code has 20 letters and numbers. Check it and try again.';return drawSync()}lsSet(FK,c);syncStart()});
-const show=v=>({home,topics,progress}[v]||home)();
+const show=v=>({home,topics,progress,badges}[v]||home)();
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.view)return show(b.dataset.view);
@@ -746,8 +945,12 @@ document.addEventListener('click',e=>{
   if(b.dataset.fix)return start('fix',b.dataset.fix);
   if(b.dataset.lesson)return lesson(b.dataset.lesson);
   if(b.dataset.set)return setView(b.dataset.set);
+  if(b.dataset.boss)return start('boss',b.dataset.boss);
   if(b.dataset.sec!=null&&b.dataset.sid)return start('set',{s:b.dataset.sid,i:+b.dataset.sec});
-  if(b.dataset.again)return start(R.mode,R.mode=='heat'?R.level:R.mode=='set'?{s:R.set,i:R.sec}:R.topic);
+  if(b.dataset.wbp!=null)return start('wbp',+b.dataset.wbp);
+  if(b.dataset.rate!=null&&R&&R.mode=='wbp'){S.rounds.push({id:'rate-'+Date.now().toString(36)+'-'+DEV,at:Date.now(),mode:'rate',sec:R.sec,val:+b.dataset.rate,score:0,total:0});save();
+    document.querySelectorAll('[data-rate]').forEach(x=>{const on=x==b;x.style.background=on?RCOLS[+x.dataset.rate]:'';x.style.color=on?'#fff':'';x.style.borderColor=on?RCOLS[+x.dataset.rate]:''});return}
+  if(b.dataset.again)return start(R.mode,R.mode=='heat'?R.level:R.mode=='set'?{s:R.set,i:R.sec}:R.mode=='boss'?R.set:R.mode=='wbp'?R.sec:R.topic);
   if(b.dataset.feel){const rr=S.rounds.find(x=>x.id==R.rid);if(rr){rr.feel=b.dataset.feel;save()}document.querySelectorAll('[data-feel]').forEach(x=>x.classList.toggle('on',x==b));return}
   if(b.id=='reset'){if(b.dataset.sure){S=seed(Date.now());save();return home()}b.dataset.sure=1;b.textContent='Tap again to clear everything';return}
   if(b.id=='sstart'){lsSet(FK,newCode());return syncStart()}
@@ -756,7 +959,7 @@ document.addEventListener('click',e=>{
   if(!R)return;
   if(b.dataset.k)return key(b.dataset.k);
   if(b.dataset.f!=null){R.fa=+b.dataset.f;return drawInp()}
-  if(b.id=='go'){if(b.dataset.next){R.i++;return R.i<R.qs.length?question():finish()}return check()}
+  if(b.id=='go'){if(b.dataset.next){if(R.mode=='boss'){if(R.over)return finish();R.i++;if(R.i>=R.qs.length)R.qs=R.qs.concat(shuffle(R.pool));return question()}R.i++;return R.i<R.qs.length?question():finish()}return check()}
   const q=R.qs[R.i];if(R.done)return;
   if(b.dataset.c!=null&&q.type=='choice'){R.ch=+b.dataset.c;document.querySelectorAll('#chips .chip').forEach(c=>c.classList.toggle('on',c==b));return}
   if(b.dataset.o!=null&&(q.type=='select'||q.type=='pick')){const o=+b.dataset.o,ix=R.sel.indexOf(o);ix<0?R.sel.push(o):R.sel.splice(ix,1);b.classList.toggle('on');return}
@@ -768,7 +971,7 @@ document.addEventListener('keydown',e=>{if(!R||!$('#go'))return;const q=R.qs[R.i
   if(e.key=='Enter'){e.preventDefault();$('#go').click();return}
   if(q.type!='num'&&q.type!='frac'&&q.type!='fracrange')return;
   const m={Backspace:'⌫','-':'−','.':'.','/':'⇅'};if(/^\d$/.test(e.key))key(e.key);else if(m[e.key]){e.preventDefault();key(q.type!='num'&&m[e.key]=='.'?'':m[e.key])}});
-window.__G=G;window.__SETS=SETS;window.__merge=merge;window.__canon=canon;
+window.__G=G;window.__WBS=WBS;window.__cur=()=>R&&R.qs[R.i]?JSON.parse(JSON.stringify(R.qs[R.i])):null;window.__SETS=SETS;window.__merge=merge;window.__canon=canon;
 home();
 fetch('extra-sets.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&addSets(j.sets))refresh()}).catch(()=>{});
 if(lsGet(FK))syncStart();
