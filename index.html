@@ -76,6 +76,45 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .code{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(22px,6vw,30px);letter-spacing:.04em;background:var(--soft);border:2px dashed var(--line);border-radius:14px;padding:8px 14px;display:inline-block;overflow-wrap:anywhere}
 .codein{flex:1;min-width:200px;min-height:52px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:800 18px Nunito,sans-serif;padding:0 14px;text-transform:uppercase}
 </style>
+<style>
+.ttp{border:2px solid var(--red);background:color-mix(in srgb,var(--red) 5%,var(--bg));margin-bottom:16px}
+.tthero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.ttmini{display:grid;grid-template-columns:repeat(11,1fr);gap:2px;width:min(150px,32vw)}
+.ttmini i{aspect-ratio:1;border-radius:3px;display:block;box-shadow:inset 0 0 0 1px var(--line)}
+.ttbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}.ttbtns .btn{padding:0 8px;font-size:15px;line-height:1.15;text-align:center}.ttbtns .btn:first-child{grid-column:1/-1;font-size:18px}
+.ttgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px}
+.ttgrid span{aspect-ratio:1;border-radius:6px;display:grid;place-items:center;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(9px,2.4vw,15px);line-height:1}
+.ttgrid .h{color:var(--mute);font-size:clamp(11px,2.8vw,16px)}
+.tleg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13px;color:var(--mute)}
+.tleg span{display:inline-flex;align-items:center;gap:6px}.tleg i{width:14px;height:14px;border-radius:4px;border:1px solid var(--line)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.tbtn{display:grid;gap:2px;padding:10px;border-radius:14px;border:1px solid var(--line);text-align:left;background:var(--bg)}
+.tbtn b{font-family:"Baloo 2",sans-serif;font-size:26px;line-height:1}.tbtn small{color:var(--mute);font-size:13px;font-weight:700}
+.tbtn.on{border:2px solid var(--grn);background:color-mix(in srgb,var(--grn) 10%,var(--bg))}
+.tchip{display:inline-block;padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-weight:800}
+.tchip.on{background:var(--grn);color:#fff;border-color:var(--grn)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.ttcard{text-align:center;padding:22px 14px;transition:border-color .2s,background .2s}
+.ttcard.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--bg))}
+.ttcard.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--bg))}
+.ttq{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(50px,14vw,86px);line-height:1.05;margin:4px 0}
+.ttq.sm{font-size:clamp(28px,7vw,42px)}
+.ttans{display:inline-block;min-width:1.5em;border-bottom:5px solid var(--red);color:var(--red);text-align:center;min-height:1em;vertical-align:bottom}
+.ttq.sm .ttans{font-size:1.6em;margin-top:8px}
+.ttans s{color:var(--mute);font-size:.6em}
+.ttfb{min-height:30px;margin-top:8px;font-size:18px}
+.ttfb .zap{color:var(--org);font-size:22px}
+.tth{margin:6px auto 0;max-width:460px;font-size:18px;color:var(--ink)}
+.ttpad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:420px;margin:16px auto 0}
+.ttpad button{min-height:64px;border-radius:16px;background:var(--soft);border:1px solid var(--line);font-family:"Baloo 2",sans-serif;font-weight:800;font-size:30px}
+.ttpad button:active{transform:scale(.95)}
+.ttpad .ok{background:var(--grn);color:#fff;border-color:var(--grn)}
+.blitzbar{flex:1;height:14px;border-radius:9px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.blitzbar i{display:block;height:100%;background:var(--org);transition:width .2s linear}
+.tlist{display:grid;grid-template-columns:1fr;gap:4px;font-size:22px;font-family:"Baloo 2",sans-serif;font-weight:600}
+.tlist b{font-weight:800}
+.tlist .sd{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:10px;vertical-align:middle}
+</style>
 <div class="wrap">
   <header class="top">
     <div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#chilli" fill="var(--red)"/></svg>Maths Heat</div>
@@ -683,6 +722,12 @@ const BADGES=[
  ['set','Set champion','Full marks in every section of a set',()=>SETS.some(x=>x.sections.every((y,i)=>best(x.id,i)===y.qs.length)),'★'],
  ['boss','Dragon slayer','Beat a Chilli Dragon',()=>S.rounds.some(wonR),'D'],
  ['boss3','Dragon tamer','Beat the dragon in 3 different sets',()=>new Set(S.rounds.filter(wonR).map(r=>r.set)).size>=3,'3D'],
+ ['tt1','Table tamer','Know every fact in one times table',()=>TTN.some(tableDone),'T'],
+ ['tt6','Half the grid','Know every fact in 6 times tables',()=>TTN.filter(tableDone).length>=6,'6T'],
+ ['ttall','Times tables legend','Know all 66 facts from 2 to 12',()=>ttKnown()==66,'66'],
+ ['bl20','Quick draw','Get 20 right in Beat the clock',()=>ttBest()>=20,'20'],
+ ['bl40','Lightning fingers','Get 40 right in Beat the clock',()=>ttBest()>=40,'40'],
+ ['div','Long division ready','Get 30 division facts right',()=>st('ttdiv')[0]>=30,'÷'],
  ['c100','Century','Earn 100 stars',()=>stars()>=100,'100'],
  ['c500','Star collector','Earn 500 stars',()=>stars()>=500,'500']];
 const earned=()=>BADGES.filter(b=>{try{return b[3]()}catch(e){return false}}).map(b=>b[0]);
@@ -722,6 +767,7 @@ function home(){
   app.innerHTML=`<h1 class="hello">Hi Alisa! Pick your heat.</h1>
   <p class="sub">10 questions, one from each topic, just like your homework sheet. Do your working on paper.</p>
   ${rankStrip()}
+  ${ttPanel()}
   <div class="heat">${LV.map((l,i)=>`<button class="lvl${i==rl?' rec':''}" data-lv="${i}">${i==rl?'<span class="tag">Try this one</span>':''}
     <svg viewBox="0 0 64 64" aria-hidden="true">${Array.from({length:i+1},(_,j)=>`<use href="#chilli" fill="${l.c}" transform="translate(${(j-i/2)*12} ${j%2?4:0}) scale(${i?0.9:1})" transform-origin="32 32"/>`).join('')}</svg>
     <b style="color:${l.c}">${l.n}</b><small>${l.s}</small></button>`).join('')}</div>
@@ -857,6 +903,202 @@ function finish(){
 }
 function confetti(){const c=document.createElement('div');c.className='conf';const cols=['#e23b24','#ffc21a','#2c9a45','#f07a12','#3b82f6'];
   c.innerHTML=Array.from({length:44},()=>`<i style="left:${ri(0,100)}%;background:${pick(cols)};animation-delay:${Math.random()*.8}s"></i>`).join('');document.body.appendChild(c);setTimeout(()=>c.remove(),3800)}
+/* ---------- times tables trainer ---------- */
+const TTN=[2,3,4,5,6,7,8,9,10,11,12];
+const TORD=[2,10,5,11,3,4,9,6,8,12,7];
+const FAST=3500,TTMAX=6;
+const tk=(a,b)=>a<=b?`tt:${a}x${b}`:`tt:${b}x${a}`;
+const TFACTS=[];for(const a of TTN)for(const b of TTN)if(a<=b)TFACTS.push([a,b]);
+const ttRec=(a,b)=>{const k=tk(a,b);let bst=null;for(const d in S.statsBy){const v=S.statsBy[d]?.[k];if(v&&(!bst||(v[4]||0)>(bst[4]||0)))bst=v}return bst};
+const ttStat=(a,b)=>{const v=ttRec(a,b),r=(v&&v[3])||'';if(!r)return 0;const l=r.slice(-1);if(l=='x')return 1;const t2=r.slice(-2);
+  if((r.length==1&&l=='f')||(/^[fr]{2}$/.test(t2)&&t2.includes('f')))return 3;return 2};
+const TCOL=['var(--soft)','color-mix(in srgb,var(--red) 70%,var(--bg))','color-mix(in srgb,var(--org) 75%,var(--bg))','var(--grn)'];
+const TLAB=['Not tried yet','Tricky','Getting there','Know it'];
+const ttKnown=()=>TFACTS.filter(f=>ttStat(...f)==3).length;
+const tableProg=n=>TTN.filter(m=>ttStat(n,m)==3).length;
+const tableDone=n=>tableProg(n)==TTN.length;
+const ttBest=()=>S.rounds.reduce((m,r)=>r.mode=='blitz'?Math.max(m,r.score):m,0);
+const oI=n=>TORD.indexOf(n);
+const TTIP={
+ 2:'Double the number. 2 × 7 is double 7, which is 14.',
+ 3:'Double it, then add one more lot. 3 × 7: double 7 is 14, add 7 more makes 21.',
+ 4:'Double, then double again. 4 × 7: 7 → 14 → 28.',
+ 5:'Half of ×10. 5 × 7: 10 × 7 is 70, and half of 70 is 35. A 5s answer always ends in 0 or 5.',
+ 6:'×5, then add one more lot. 6 × 7: 5 × 7 is 35, add 7 more makes 42.',
+ 7:'You already know most 7s from the other tables (7 × 3 is the same as 3 × 7). Learn the last few by heart: 7 × 7 = 49, 7 × 8 = 56 (think 5, 6, 7, 8) and 7 × 12 = 84.',
+ 8:'Double three times. 8 × 7: 7 → 14 → 28 → 56.',
+ 9:'×10, then take one lot away. 9 × 7: 70 − 7 = 63. Check: the digits of a 9s answer add up to 9 (6 + 3 = 9).',
+ 10:'Put a 0 on the end: every digit moves one place to the left. 10 × 7 = 70.',
+ 11:'Up to 11 × 9, write the number twice: 11 × 7 = 77. Then 11 × 10 = 110, 11 × 11 = 121 and 11 × 12 = 132.',
+ 12:'×10, then add ×2. 12 × 7: 70 + 14 = 84.'};
+const PRI=[10,2,5,11,4,9,3,6,8,12,7];
+function ttHint(a,b){
+  const lo=Math.min(a,b),hi=Math.max(a,b);
+  if(lo==7&&hi==7)return '7 × 7 = 49. Learn this one by heart: seven sevens are forty-nine.';
+  if(lo==7&&hi==8)return 'Count 5, 6, 7, 8: 56 = 7 × 8.';
+  const m=PRI.find(x=>x==a||x==b),n=m==a?b:a;
+  switch(m){
+    case 10:return `Put a 0 on the end: ${n} × 10 = ${n*10}.`;
+    case 2:return `Double ${n} is ${n*2}.`;
+    case 5:return `10 × ${n} = ${n*10}, and half of that is ${n*5}.`;
+    case 11:return n<=9?`11 × ${n}: write ${n} twice, ${n*11}.`:n==11?'11 × 11 = 121. Learn this one by heart.':'11 × 12: 11 × 10 = 110, add 11 × 2 = 22, makes 132.';
+    case 4:return `Double, then double again: ${n} → ${n*2} → ${n*4}.`;
+    case 9:return `10 × ${n} = ${n*10}, take away one ${n}: ${n*9}.`;
+    case 3:return `Double ${n} is ${n*2}, add one more ${n}: ${n*3}.`;
+    case 6:return `5 × ${n} = ${n*5}, add one more ${n}: ${n*6}.`;
+    case 8:return `Double three times: ${n} → ${n*2} → ${n*4} → ${n*8}.`;
+    case 12:return `10 × ${n} = ${n*10}, add 2 × ${n} = ${n*2}: ${n*12}.`;
+  }
+  return `${a} × ${b} = ${a*b}.`;
+}
+function ttQ(a,b,op){
+  if(op=='x'){const [p,q]=coin()?[a,b]:[b,a];return {op,fk:[a,b],text:`${p} × ${q} =`,ans:a*b,hint:ttHint(a,b)}}
+  if(op=='d'){const d=a==b?a:coin()?a:b,q=a*b/d;return {op,fk:[a,b],text:`${a*b} ÷ ${d} =`,ans:q,hint:`Think: ${d} × what makes ${a*b}? ${d} × ${q} = ${a*b}, so ${a*b} ÷ ${d} = ${q}.`}}
+  const d=a,q=b,r=ri(1,d-1),x=d*q+r;
+  return {op:'r',fk:null,text:`How many ${d}s fit in ${x}?`,ans:q,sub:'This is the step you do in long division. Ignore what is left over.',
+    hint:`${d} × ${q} = ${d*q} and ${d} × ${q+1} = ${d*(q+1)} is too big. So ${q} lots of ${d} fit, with ${r} left over.`};
+}
+const fo=f=>Math.max(oI(f[0]),oI(f[1]))*20+Math.min(oI(f[0]),oI(f[1]));
+function ttPlan(kind,n){
+  if(kind=='table')return shuffle(TTN).map(m=>ttQ(n,m,'x'));
+  if(kind=='div'){const ok=TFACTS.filter(f=>f[0]<=9&&f[1]<=10);
+    const w=ok.map(f=>({f,s:ttStat(...f)})),pref=w.filter(x=>x.s>=2).map(x=>x.f),rest=ok.filter(f=>!pref.includes(f));
+    const pickD=shuffle(pref).slice(0,5).concat(shuffle(rest)).slice(0,8);
+    const rem=Array.from({length:4},()=>ttQ(ri(3,9),ri(2,9),'r'));
+    const qs=shuffle(pickD.map(f=>ttQ(f[0],f[1],'d')));qs.splice(2,0,rem[0]);qs.splice(5,0,rem[1]);qs.splice(8,0,rem[2]);qs.push(rem[3]);return qs}
+  const s=TFACTS.map(f=>({f,st:ttStat(...f),o:fo(f)})),by=x=>s.filter(y=>y.st==x).sort((p,q)=>p.o-q.o);
+  const weak=[...by(1),...by(2)],grey=by(0),grn=shuffle(by(3));
+  const F=weak.length>=5?8:10;let focus=weak.slice(0,5);focus=focus.concat(grey.slice(0,F-focus.length));
+  if(focus.length<8)focus=focus.concat(weak.slice(5,5+8-focus.length));
+  if(focus.length<8)focus=focus.concat(grn.slice(0,8-focus.length));
+  const rev=grn.filter(x=>!focus.includes(x)).slice(0,3);
+  const again=focus.filter(x=>x.st!=0).slice(0,4);
+  return [...shuffle([...focus,...rev]),...shuffle(again)].map(x=>ttQ(x.f[0],x.f[1],'x'));
+}
+let T=null,TTLN=2;
+const TTL={mix:'Times tables: tricky facts',div:'Times tables: division facts',blitz:'Times tables: beat the clock'};
+function ttStart(kind,n){
+  CUR='ttq';R=null;PRE={b:earned(),k:rankOf(stars()).i};
+  const pre=new Set(TFACTS.filter(f=>ttStat(...f)==3).map(f=>tk(...f)));
+  T={kind,n,pre,qs:kind=='blitz'?[]:ttPlan(kind,n),i:0,res:[],fastN:0,inp:'',extra:0,tok:Math.random(),busy:false};
+  if(kind=='blitz'){T.qs=[ttBlitzQ()];T.end=Date.now()+60000;const tok=T.tok;const iv=setInterval(()=>{if(!T||T.tok!=tok||CUR!='ttq'){clearInterval(iv);return}ttTick()},200);T.iv=iv}
+  ttQuestion();
+}
+const ttBlitzQ=()=>{let f;do f=pick(TFACTS);while(T&&T.qs.length&&T.qs[T.qs.length-1].fk&&tk(...T.qs[T.qs.length-1].fk)==tk(...f));return ttQ(f[0],f[1],'x')};
+function ttTick(){const left=Math.max(0,T.end-Date.now()),b=$('#tbar');if(b){b.style.width=(left/600)+'%';const s=$('#tsec');if(s)s.textContent=Math.ceil(left/1000)}if(left<=0){clearInterval(T.iv);ttFinish()}}
+function ttQuestion(){
+  const q=T.qs[T.i];T.inp='';T.busy=false;T.t0=Date.now();
+  const top=T.kind=='blitz'?`<div class="blitzbar"><i id="tbar" style="width:${Math.max(0,T.end-Date.now())/600}%"></i></div><span class="lvchip" style="background:var(--org)"><span id="tsec">${Math.ceil(Math.max(0,T.end-Date.now())/1000)}</span>s · ${T.res.filter(Boolean).length} right</span>`
+    :`<div class="dots">${T.qs.map((_,j)=>`<i class="${j<T.i?(T.res[j]?'r':'w'):j==T.i?'cur':''}"></i>`).join('')}</div><span class="lvchip" style="background:var(--ink);color:var(--bg)">${T.kind=='table'?'×'+T.n+' table':T.kind=='div'?'Division':'Times tables'}</span>`;
+  app.innerHTML=`<div class="qtop"><button class="x" data-tt="hub" aria-label="Stop">×</button>${top}</div>
+  <div class="card ttcard" id="tcard"><div class="ttq${q.op=='r'?' sm':''}">${q.text}${q.op=='r'?'<br>':' '}<span class="ttans" id="ta" aria-live="polite"></span></div>${q.sub?`<p class="hint" style="text-align:center">${q.sub}</p>`:''}<div id="tfb" class="ttfb"></div></div>
+  <div class="ttpad" id="tpad">${['1','2','3','4','5','6','7','8','9','⌫','0','ok'].map(k=>`<button data-tk="${k}" class="${k=='ok'?'ok':''}" aria-label="${k=='⌫'?'Delete':k=='ok'?'Check':k}">${k=='ok'?'✓':k}</button>`).join('')}</div>`;
+}
+function ttKey(k){
+  if(!T||CUR!='ttq')return;
+  if(T.busy){if(T.wait&&(k=='ok'))ttNext();return}
+  const q=T.qs[T.i];
+  if(k=='⌫')T.inp=T.inp.slice(0,-1);else if(k=='ok'){if(T.inp)return ttCheck()}else if(/\d/.test(k)&&T.inp.length<4)T.inp+=k;
+  $('#ta').textContent=T.inp;
+  if(T.inp.length>=String(q.ans).length&&k!='⌫'&&k!='ok')ttCheck();
+}
+function ttLog(q,ok,fast){
+  const mine=S.statsBy[DEV]||(S.statsBy[DEV]={});
+  if(q.fk){const k=tk(...q.fk),v=mine[k]||(mine[k]=[0,0,0,'',0]);v[1]++;if(ok){v[0]++;if(fast)v[2]++}v[3]=((v[3]||'')+(ok?(fast?'f':'r'):'x')).slice(-6);v[4]=Date.now()}
+  if(q.op!='x'){const k=q.op=='d'?'ttdiv':'ttrem',v=mine[k]||(mine[k]=[0,0]);v[1]++;if(ok)v[0]++}
+  if(ok&&T.kind!='blitz')S.starsBy[DEV]=(S.starsBy[DEV]||0)+1;
+  save();$('#stars').textContent=stars();
+}
+function ttCheck(){
+  const q=T.qs[T.i],ms=Date.now()-T.t0,ok=+T.inp===q.ans,fast=ok&&ms<=FAST;
+  T.busy=true;T.res[T.i]=ok;if(fast)T.fastN++;ttLog(q,ok,fast);
+  const c=$('#tcard'),fb=$('#tfb'),tok=T.tok;
+  const later=(f,ms2)=>setTimeout(()=>{if(T&&T.tok==tok&&CUR=='ttq')f()},ms2);
+  if(ok){c.classList.add('good');fb.innerHTML=fast?'<b class="zap">⚡ Lightning fast!</b>':'<b>✓ Correct</b>';later(ttNext,T.kind=='blitz'?280:650);return}
+  c.classList.add('bad');$('#ta').innerHTML=`<s>${T.inp}</s> ${q.ans}`;
+  if(T.kind=='blitz'){fb.innerHTML=`<b>${q.text} ${q.ans}</b>`;later(ttNext,1300);return}
+  if(q.fk&&T.extra<TTMAX){T.extra++;const at=Math.min(T.i+3,T.qs.length);T.qs.splice(at,0,ttQ(q.fk[0],q.fk[1],q.op))}
+  if(q.op=='r'&&T.extra<TTMAX){T.extra++;const at=Math.min(T.i+3,T.qs.length);const d=+q.text.match(/\d+/)[0];T.qs.splice(at,0,ttQ(d,q.ans,'r'))}
+  fb.innerHTML=`<p class="tth">${q.hint}</p><button class="btn" data-tt="next" style="margin-top:10px">Got it</button>`;T.wait=true;
+}
+function ttNext(){
+  T.wait=false;
+  if(T.kind=='blitz'){if(Date.now()>=T.end)return ttFinish();T.i++;T.qs.push(ttBlitzQ());return ttQuestion()}
+  T.i++;if(T.i>=T.qs.length)return ttFinish();ttQuestion();
+}
+function ttFinish(){
+  if(!T||T.fin)return;T.fin=true;clearInterval(T.iv);
+  const blitz=T.kind=='blitz',sc=T.res.filter(Boolean).length,tot=T.res.length,pb=ttBest(),t=today();
+  if(tot){if(!S.days.includes(t))S.days.push(t);S.days=S.days.slice(-90);
+    let bonus=0;if(blitz){bonus=Math.floor(sc/2)+(pb&&sc>pb?3:0)}else if(sc/tot>=.9)bonus=3;S.starsBy[DEV]=(S.starsBy[DEV]||0)+bonus;T.bonus=bonus;
+    S.rounds.push({id:Date.now().toString(36)+'-'+DEV,at:Date.now(),date:t,mode:blitz?'blitz':'tt',level:0,topic:null,score:sc,total:tot,label:T.kind=='table'?`Times tables: ×${T.n}`:TTL[T.kind]});S.rounds=S.rounds.slice(-300);save()}
+  $('#stars').textContent=stars();
+  const now=TFACTS.filter(f=>ttStat(...f)==3&&!T.pre.has(tk(...f))),nb=earned().filter(x=>!PRE.b.includes(x)),rk=rankOf(stars()),up=rk.i>PRE.k;
+  const msg=blitz?(!tot?'Time is up!':pb&&sc>pb?`New personal best! Your old best was ${pb}.`:pb?`Your best is ${Math.max(pb,sc)}. Can you beat it?`:'Your first score. Now try to beat it!')
+    :sc==tot?'Every one right!':sc>=tot*.8?'Great work!':'Good practice. The tricky ones will come back until they stick.';
+  app.innerHTML=`<div class="res"><p class="sub" style="margin:6px 0">${T.kind=='table'?`×${T.n} table`:TTL[T.kind].replace('Times tables: ','Times tables, ')}</p>
+  <div class="big">${blitz?sc:`${sc}/${tot}`}</div>${blitz?'<p class="sub" style="margin:0">right in 60 seconds</p>':''}<h2 style="font-size:26px;margin:8px 0 0">${msg}</h2>
+  <p class="sub" style="margin:8px 0 0">${T.fastN?`⚡ ${T.fastN} lightning fast. `:''}${T.bonus?`+${T.bonus} bonus stars.`:''}</p></div>
+  ${up?`<div class="rankup">Rank up! You are now a <b>${rk.name}</b>.</div>`:''}
+  ${now.length?`<div class="newb"><h3>New facts you know</h3><div class="tabs" style="justify-content:center">${now.map(f=>`<span class="tchip on">${f[0]} × ${f[1]} = ${f[0]*f[1]}</span>`).join('')}</div></div>`:''}
+  ${nb.length?`<div class="newb"><h3>New badge${nb.length>1?'s':''}!</h3><div class="bgrid">${nb.map(id=>badgeCard(id,true)).join('')}</div></div>`:''}
+  <section class="panel" style="margin-top:14px"><p style="margin:0 0 8px">Your times tables grid</p>${ttGridHTML()}</section>
+  <div class="links" style="justify-content:center"><button class="btn" data-tt="again">${blitz?'Go again':'Play again'}</button>${T.kind=='table'?`<button class="btn alt" data-tt="learn:${T.n}">×${T.n} table</button>`:''}<button class="btn alt" data-tt="hub">All tables</button><button class="btn alt" data-view="home">Home</button></div>`;
+  if((tot&&sc==tot)||nb.length||up||now.length>=3||(blitz&&pb&&sc>pb))confetti();
+}
+function ttGridHTML(){
+  let h='<div class="ttgrid" role="img" aria-label="Times tables grid: '+ttKnown()+' of 66 facts known"><span class="h">×</span>'+TTN.map(n=>`<span class="h">${n}</span>`).join('');
+  for(const a of TTN){h+=`<span class="h">${a}</span>`;for(const b of TTN){const s=ttStat(a,b);h+=`<span style="background:${TCOL[s]};${s==3?'color:#fff':s?'color:#fff':''}${s==0?';border:1px solid var(--line)':''}">${s==3?a*b:''}</span>`}}
+  return h+'</div><div class="tleg">'+TLAB.map((l,i)=>`<span><i style="background:${TCOL[i]}"></i>${l}</span>`).join('')+'</div>';
+}
+const ttMini=()=>`<div class="ttmini" aria-hidden="true">${TTN.map(a=>TTN.map(b=>`<i style="background:${TCOL[ttStat(a,b)]}"></i>`).join('')).join('')}</div>`;
+function ttPanel(){const k=ttKnown(),pb=ttBest();
+  return `<section class="panel ttp"><div class="tthero">${ttMini()}<div><h2>Times tables</h2><p>Long division is much easier when these come quickly. Turn the whole grid green!</p>
+  <p style="margin:0;color:var(--ink);font-weight:800">${k} of 66 facts known${pb?` · best in a minute: ${pb}`:''}</p></div></div>
+  <div class="ttbtns"><button class="btn" data-tt="mix">Practise my tricky facts</button><button class="btn alt" data-tt="hub">Learn a table</button><button class="btn alt" data-tt="blitz0">Beat the clock</button><button class="btn alt" data-tt="div">Division facts</button></div></section>`}
+function ttHub(){
+  CUR='tt';R=null;T=null;const k=ttKnown(),pb=ttBest(),dv=st('ttdiv');
+  app.innerHTML=`<div class="qtop"><button class="x" data-view="home" aria-label="Back">‹</button><h2 style="font-size:30px">Times tables</h2></div>
+  <p class="sub">${k} of 66 facts known. A fact turns green when you get it right twice in a row, at least once lightning fast. 7 × 8 and 8 × 7 are the same fact.</p>
+  <div class="cols" style="margin-top:0"><section class="panel">${ttGridHTML()}</section>
+  <section class="panel"><h2>Practise</h2><p>Ten minutes a day works better than one long go.</p>
+    <button class="row" data-tt="mix"><span class="lesson-ico" style="background:var(--red)">!</span><span class="nm">Practise my tricky facts<div class="note" style="margin:0;font-weight:500">Picks the facts you are still learning. Wrong ones come back.</div></span><span aria-hidden="true">›</span></button>
+    <button class="row" data-tt="blitz0"><span class="lesson-ico" style="background:var(--org)">60</span><span class="nm">Beat the clock<div class="note" style="margin:0;font-weight:500">How many in 60 seconds?</div></span><span class="pct">${pb?'Best '+pb:''}</span></button>
+    <button class="row" data-tt="div"><span class="lesson-ico" style="background:var(--grn)">÷</span><span class="nm">Division facts<div class="note" style="margin:0;font-weight:500">56 ÷ 7, and "how many 7s fit in 45?" for long division.</div></span><span class="pct">${dv[1]?dv[0]+' right':''}</span></button>
+  </section></div>
+  <section class="panel" style="margin-top:16px"><h2>Learn a table</h2><p>Tap a table to see it, with a trick for remembering it.</p>
+    <div class="tgrid">${TORD.map(n=>{const p=tableProg(n);return `<button class="tbtn${p==11?' on':''}" data-tt="learn:${n}"><b>×${n}</b><small>${p==11?'All known':p+' of 11'}</small><span class="bar"><i style="width:${p/11*100}%;background:var(--grn)"></i></span></button>`}).join('')}</div>
+    <p class="note">Ordered easiest first. The ×7 table is last because by then you already know most of it from the others.</p></section>`;
+}
+function ttLearn(n){
+  CUR='ttlearn';TTLN=n;R=null;T=null;
+  app.innerHTML=`<div class="qtop"><button class="x" data-tt="hub" aria-label="Back">‹</button><h2 style="font-size:30px">The ×${n} table</h2></div>
+  <div class="tipbox" style="font-size:17px"><b>Trick:</b> ${TTIP[n]}</div>
+  <div class="cols" style="margin-top:0"><section class="panel"><div class="tlist">${Array.from({length:12},(_,i)=>{const m=i+1,s=m>=2?ttStat(n,m):3;return `<div><span class="sd" style="background:${m>=2?TCOL[s]:'transparent'}" title="${m>=2?TLAB[s]:''}"></span>${n} × ${m} = <b>${n*m}</b></div>`}).join('')}</div></section>
+  <section class="panel"><h2>Ready?</h2><p>Read it out loud twice, cover it up, then practise. Each fact in the table comes up once, and any you miss come back.</p>
+  <button class="btn" data-tt="table:${n}" style="width:100%">Practise the ×${n} table</button>
+  <p class="note">${tableProg(n)} of 11 facts known. Coloured dots: ${TLAB.slice(1).join(', ').toLowerCase()}.</p></section></div>`;
+}
+function ttBlitzIntro(){
+  CUR='ttb';R=null;T=null;const pb=ttBest();
+  app.innerHTML=`<div class="qtop"><button class="x" data-tt="hub" aria-label="Back">‹</button><h2 style="font-size:30px">Beat the clock</h2></div>
+  <section class="panel" style="text-align:center;padding:28px 16px"><div class="big" style="font-size:72px">60s</div>
+  <p style="font-size:18px;color:var(--ink)">Answer as many as you can in one minute, all tables from 2 to 12. Type the answer: it checks by itself.</p>
+  <p style="font-weight:800;color:var(--ink)">${pb?`Your best: ${pb}`:'No score yet'}</p><button class="btn" data-tt="blitz" style="min-width:200px">Go!</button></section>`;
+}
+function ttGo(a){
+  if(a=='next')return T&&T.wait?ttNext():null;
+  if(T&&T.iv)clearInterval(T.iv);
+  if(a=='hub')return ttHub();
+  if(a=='next')return T&&T.wait?ttNext():null;
+  if(a=='again'){const k=T?T.kind:'mix',n=T?T.n:2;return k=='blitz'?ttStart('blitz'):ttStart(k,n)}
+  if(a=='blitz0')return ttBlitzIntro();
+  if(a.startsWith('learn:'))return ttLearn(+a.slice(6));
+  if(a.startsWith('table:'))return ttStart('table',+a.slice(6));
+  return ttStart(a);
+}
+document.addEventListener('keydown',e=>{if(CUR!='ttq'||!T)return;
+  if(/^\d$/.test(e.key)){ttKey(e.key);return}if(e.key=='Backspace'){e.preventDefault();ttKey('⌫');return}if(e.key=='Enter'){e.preventDefault();T.wait?ttNext():ttKey('ok')}});
 
 function lesson(k){
   CUR='lesson';let fig='',txt='';
@@ -899,7 +1141,7 @@ function progress(){
 const SY={st:'off',msg:''};let fb=null,unsub=null,pushT=null;
 const fmtCode=c=>(c.match(/.{1,5}/g)||[]).join('-');
 const newCode=()=>{const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint32Array(20));let s='';for(const x of r)s+=A[x%A.length];return s};
-const refresh=()=>{$('#stars').textContent=stars();if(R)return;if(CUR=='home'||CUR=='progress'||CUR=='badges')({home,progress,badges}[CUR])();else if(CUR=='set')setView(CURSET)};
+const refresh=()=>{$('#stars').textContent=stars();if(R)return;if(CUR=='home'||CUR=='progress'||CUR=='badges')({home,progress,badges}[CUR])();else if(CUR=='set')setView(CURSET);else if(CUR=='tt')ttHub();else if(CUR=='ttlearn')ttLearn(TTLN)};
 const SYL={off:['Off','var(--line)'],connecting:['Connecting…','var(--yel)'],ok:['Up to date','var(--ok)'],offline:['Offline: will sync when back online','var(--org)'],error:['Problem syncing','var(--bad)']};
 function drawSync(){
   const d=$('#sdot');const fam=lsGet(FK);if(d){d.style.background=fam?SYL[SY.st][1]:'transparent';d.title='Sync: '+(fam?SYL[SY.st][0]:'off')}
@@ -956,6 +1198,8 @@ document.addEventListener('click',e=>{
   if(b.id=='sstart'){lsSet(FK,newCode());return syncStart()}
   if(b.id=='scopy'){const c=fmtCode(lsGet(FK)||'');navigator.clipboard?.writeText(c).then(()=>{b.textContent='Copied'},()=>{b.textContent='Copy failed: write it down'});return}
   if(b.id=='sstop'){if(b.dataset.sure){unsub&&unsub();unsub=null;lsSet(FK,null);SY.st='off';return drawSync()}b.dataset.sure=1;b.textContent='Tap again to stop syncing';return}
+  if(b.dataset.tt!=null)return ttGo(b.dataset.tt);
+  if(b.dataset.tk)return ttKey(b.dataset.tk);
   if(!R)return;
   if(b.dataset.k)return key(b.dataset.k);
   if(b.dataset.f!=null){R.fa=+b.dataset.f;return drawInp()}
@@ -971,7 +1215,7 @@ document.addEventListener('keydown',e=>{if(!R||!$('#go'))return;const q=R.qs[R.i
   if(e.key=='Enter'){e.preventDefault();$('#go').click();return}
   if(q.type!='num'&&q.type!='frac'&&q.type!='fracrange')return;
   const m={Backspace:'⌫','-':'−','.':'.','/':'⇅'};if(/^\d$/.test(e.key))key(e.key);else if(m[e.key]){e.preventDefault();key(q.type!='num'&&m[e.key]=='.'?'':m[e.key])}});
-window.__G=G;window.__WBS=WBS;window.__cur=()=>R&&R.qs[R.i]?JSON.parse(JSON.stringify(R.qs[R.i])):null;window.__SETS=SETS;window.__merge=merge;window.__canon=canon;
+window.__tt=()=>T&&T.qs[T.i]?{text:T.qs[T.i].text,ans:T.qs[T.i].ans,op:T.qs[T.i].op,i:T.i,n:T.qs.length,wait:!!T.wait}:null;window.__ttStat=ttStat;window.__G=G;window.__WBS=WBS;window.__cur=()=>R&&R.qs[R.i]?JSON.parse(JSON.stringify(R.qs[R.i])):null;window.__SETS=SETS;window.__merge=merge;window.__canon=canon;
 home();
 fetch('extra-sets.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&addSets(j.sets))refresh()}).catch(()=>{});
 if(lsGet(FK))syncStart();
