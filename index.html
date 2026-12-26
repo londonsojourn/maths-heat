@@ -119,6 +119,7 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .dmsb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 12px}
 .dmsb div{display:grid;justify-items:center;padding:6px 2px;border-radius:14px;border:2px solid var(--line);background:var(--bg)}
 .dmsb b{font-family:"Baloo 2",sans-serif;font-size:28px;line-height:1}
+.dmsb em{font-style:normal;font-size:14px;font-weight:800;line-height:1.1}
 .dmsb small{font-size:12px;font-weight:800;color:var(--mute);white-space:nowrap}
 .dmsb .on{background:var(--red);border-color:var(--red);color:#fff;transform:scale(1.05)}.dmsb .on small{color:#fff}
 .dmsb .past{border-color:var(--grn);background:color-mix(in srgb,var(--grn) 12%,var(--bg))}
@@ -134,6 +135,7 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .ldc.bdn{color:#3b82f6}
 .ldc.rem{color:var(--grn);font-size:.8em;justify-items:start;padding-left:8px;white-space:nowrap}
 .ldc.lddv{justify-items:end;padding-right:8px;letter-spacing:.02em}
+.ldrh{display:block;font-style:normal;font-size:14px;color:var(--mute);font-weight:800}
 .ldpr2{font-size:19px;font-weight:700;margin:14px 0 0}
 .ldc.pulse{color:#3b82f6;background:color-mix(in srgb,#3b82f6 18%,transparent);animation:ldp 1s ease-in-out infinite;cursor:pointer}
 @keyframes ldp{50%{transform:translateY(5px)}}
@@ -1132,7 +1134,7 @@ function ttGo(a){
 }
 /* ---------- long division: D M S B ---------- */
 const LDL=[{n:'Mild',c:'var(--grn)',s:'3 digits ÷ 1 digit, no remainder'},{n:'Medium',c:'var(--org)',s:'Bigger numbers, zeros in the answer and remainders'},{n:'Hot',c:'var(--red)',s:'Dividing by 2-digit numbers'}];
-const LDS=['D','M','S','B'],LDW={D:'Divide',M:'Multiply',S:'Subtract',B:'Bring down'};
+const LDS=['D','M','S','B'],LDW={D:'Divide',M:'Multiply',S:'Subtract',B:'Bring down'},LDR={D:'Dad',M:'Mum',S:'Sister',B:'Brother'};
 const ldPickD=(lo,hi)=>{const c=[];for(let d=lo;d<=hi;d++){const w=1+Math.round((11-tableProg(d))/2);for(let j=0;j<w;j++)c.push(d)}return pick(c)};
 function ldMake(lv,zero){
   let d,q,r=0;
@@ -1191,14 +1193,14 @@ function ldGrid(){
 function ldPrompt(){
   const P=ldP(),c=ldC(),st=LDS[LD.st];
   if(LD.st==4)return `<p class="ldpr2">Nothing left to bring down. ${P.r?`<b>${P.r}</b> is left over, so that is the remainder.`:'Nothing is left over, so there is no remainder.'}</p><p class="ldans">${P.N} ÷ ${P.d} = ${P.q}${P.r?` r ${P.r}`:''}</p>`;
-  const t=st=='D'?`How many ${P.d}s fit in <b>${c.cur}</b>?`:st=='M'?`Multiply: <b>${c.q} × ${P.d}</b> = ?`:st=='S'?`Subtract: <b>${c.cur} − ${c.p}</b> = ?`:`Bring down the next digit, <b>${c.bd}</b>. Tap it, or the button.`;
-  return `<p class="ldpr"><span class="ldl">${st}</span>${t}</p>`;
+  const t=`<i class="ldrh">${LDR[st]} says ${LDW[st].toLowerCase()}.</i> `+(st=='D'?`How many ${P.d}s fit in <b>${c.cur}</b>?`:st=='M'?`Multiply: <b>${c.q} × ${P.d}</b> = ?`:st=='S'?`Subtract: <b>${c.cur} − ${c.p}</b> = ?`:`Bring down the next digit, <b>${c.bd}</b>. Tap it, or the button.`);
+  return `<p class="ldpr"><span class="ldl">${st}</span><span>${t}</span></p>`;
 }
 function ldDraw(){
   const P=ldP(),st=LD.st,lab=st==4?'':LDS[st],next=LD.pi<LD.probs.length-1;
   app.innerHTML=`<div class="qtop"><button class="x" data-view="home" aria-label="Stop">×</button><div class="dots">${LD.probs.map((_,j)=>`<i class="${j<LD.pi?'r':j==LD.pi?'cur':''}"></i>`).join('')}</div><span class="lvchip" style="background:${LDL[LD.lv].c}">Long division · ${LDL[LD.lv].n}</span></div>
-  <div class="dmsb">${LDS.map((s,j)=>`<div class="${s==lab?'on':j<st?'past':''}"><b>${s}</b><small>${LDW[s]}</small></div>`).join('')}</div>
-  ${LD.pi==0&&LD.ci==0&&st==0?`<details class="tipbox" open><summary>Remember</summary><p>Work from the left. <b>D</b>ivide: how many times does ${P.d} fit? Write it on top. <b>M</b>ultiply that by ${P.d} and write it underneath. <b>S</b>ubtract. <b>B</b>ring down the next digit, then start again with D. If ${P.d} doesn't fit, write 0 on top.</p></details>`:''}
+  <div class="dmsb">${LDS.map((s,j)=>`<div class="${s==lab?'on':j<st?'past':''}"><b>${s}</b><em>${LDR[s]}</em><small>${LDW[s]}</small></div>`).join('')}</div>
+  ${LD.pi==0&&LD.ci==0&&st==0?`<details class="tipbox" open><summary>Remember: Dad, Mum, Sister, Brother</summary><p>Work from the left. <b>D</b>ivide: how many times does ${P.d} fit? Write it on top. <b>M</b>ultiply that by ${P.d} and write it underneath. <b>S</b>ubtract. <b>B</b>ring down the next digit, then start again with D. If ${P.d} doesn't fit, write 0 on top.</p></details>`:''}
   <div class="card ldcard"><p class="ldq">${P.N} ÷ ${P.d}</p>${ldGrid()}</div>
   <div id="ldfb">${ldPrompt()}${LD.msg?`<div class="fb ${LD.msgok?'r':'w'}" style="margin-top:10px">${LD.msg}</div>`:''}</div>
   ${st==4?`<button class="btn go" data-ld="${next?'next':'fin'}">${next?'Next division':'See my score'}</button>`:st==3?`<button class="btn go" data-ld="bd">Bring down the ${ldC().bd} ↓</button>`
@@ -1247,7 +1249,7 @@ function ldFinish(){
   if(LD.perf==3||nb.length||up)confetti();
 }
 function ldPanel(){const bs=[0,1,2].map(l=>S.rounds.filter(r=>r.mode=='ld'&&r.level==l).reduce((m,r)=>Math.max(m,r.perf||0),0));
-  return `<section class="panel ldp"><div class="dmsb sm">${LDS.map(s=>`<div><b>${s}</b><small>${LDW[s]}</small></div>`).join('')}</div><h2 style="margin-top:10px">Long division</h2><p>Just like on paper: Divide, Multiply, Subtract, Bring down. Three divisions a round.</p>
+  return `<section class="panel ldp"><div class="dmsb sm">${LDS.map(s=>`<div><b>${s}</b><em>${LDR[s]}</em><small>${LDW[s]}</small></div>`).join('')}</div><h2 style="margin-top:10px">Long division</h2><p>Just like on paper. Dad, Mum, Sister, Brother: Divide, Multiply, Subtract, Bring down. Three divisions a round.</p>
   ${LDL.map((l,i)=>`<button class="row" data-ld="go:${i}"><span class="lesson-ico" style="background:${l.c}">${'÷'.repeat(i+1)}</span><span class="nm">${l.n}<div class="note" style="margin:0;font-weight:500">${l.s}</div></span><span class="pct">${bs[i]?'Best '+bs[i]+'/3':''}</span></button>`).join('')}</section>`}
 function ldGo(a){
   if(a.startsWith('go:'))return ldStart(+a.slice(3));
