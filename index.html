@@ -115,6 +115,36 @@ button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .tlist b{font-weight:800}
 .tlist .sd{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:10px;vertical-align:middle}
 </style>
+<style>
+.dmsb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 12px}
+.dmsb div{display:grid;justify-items:center;padding:6px 2px;border-radius:14px;border:2px solid var(--line);background:var(--bg)}
+.dmsb b{font-family:"Baloo 2",sans-serif;font-size:28px;line-height:1}
+.dmsb small{font-size:12px;font-weight:800;color:var(--mute);white-space:nowrap}
+.dmsb .on{background:var(--red);border-color:var(--red);color:#fff;transform:scale(1.05)}.dmsb .on small{color:#fff}
+.dmsb .past{border-color:var(--grn);background:color-mix(in srgb,var(--grn) 12%,var(--bg))}
+.dmsb.sm{margin:0}.dmsb.sm b{font-size:22px}.dmsb.sm div:nth-child(1){color:var(--red)}.dmsb.sm div:nth-child(2){color:var(--org)}.dmsb.sm div:nth-child(3){color:var(--grn)}.dmsb.sm div:nth-child(4){color:#3b82f6}
+.ldp{margin-bottom:16px}
+.ldcard{padding:14px;overflow-x:auto}
+.ldq{margin:0 0 6px;color:var(--mute);font-weight:800}
+.ldg{--cw:clamp(22px,6.6vw,32px);--ch:clamp(34px,10vw,50px);display:grid;justify-content:center;position:relative;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(26px,7.5vw,38px);margin:4px auto 6px;width:max-content}
+.ldc{display:grid;place-items:center;position:relative;line-height:1;border-radius:8px;z-index:1;padding:0;font:inherit}
+.ldc.hl{background:color-mix(in srgb,var(--yel) 45%,transparent)}
+.ldc.act{outline:2px dashed var(--red);outline-offset:-3px;color:var(--red);background:var(--soft)}
+.ldc.mn::before{content:"−";position:absolute;right:100%;margin-right:2px;color:var(--ink)}
+.ldc.bdn{color:#3b82f6}
+.ldc.rem{color:var(--grn);font-size:.8em;justify-items:start;padding-left:8px;white-space:nowrap}
+.ldc.lddv{justify-items:end;padding-right:8px;letter-spacing:.02em}
+.ldpr2{font-size:19px;font-weight:700;margin:14px 0 0}
+.ldc.pulse{color:#3b82f6;background:color-mix(in srgb,#3b82f6 18%,transparent);animation:ldp 1s ease-in-out infinite;cursor:pointer}
+@keyframes ldp{50%{transform:translateY(5px)}}
+.ldbr{border-top:3px solid var(--ink);border-left:3px solid var(--ink);border-top-left-radius:10px;margin-left:-4px;z-index:0}
+.ldln{border-bottom:3px solid var(--ink);z-index:0;margin-bottom:-2px}
+.ldpr{font-size:20px;font-weight:700;margin:14px 0 0;display:flex;gap:10px;align-items:center}
+.ldl{flex:none;width:40px;height:40px;border-radius:12px;background:var(--red);color:#fff;display:grid;place-items:center;font-family:"Baloo 2",sans-serif;font-size:24px;font-weight:800}
+.ldans{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:32px;margin:8px 0 0;color:var(--grn)}
+.ldhelp{margin-top:14px;max-width:420px;margin-left:auto;margin-right:auto}
+.ldhelp .btn{min-height:44px;font-size:15px;width:100%}
+</style>
 <div class="wrap">
   <header class="top">
     <div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#chilli" fill="var(--red)"/></svg>Maths Heat</div>
@@ -728,6 +758,8 @@ const BADGES=[
  ['bl20','Quick draw','Get 20 right in Beat the clock',()=>ttBest()>=20,'20'],
  ['bl40','Lightning fingers','Get 40 right in Beat the clock',()=>ttBest()>=40,'40'],
  ['div','Long division ready','Get 30 division facts right',()=>st('ttdiv')[0]>=30,'÷'],
+ ['ld1','Long divider','Do a long division with no mistakes',()=>S.rounds.some(r=>r.mode=='ld'&&r.perf>0),'÷1'],
+ ['ldhot','Big divider','Do a Hot long division with no mistakes',()=>S.rounds.some(r=>r.mode=='ld'&&r.level==2&&r.perf>0),'÷H'],
  ['c100','Century','Earn 100 stars',()=>stars()>=100,'100'],
  ['c500','Star collector','Earn 500 stars',()=>stars()>=500,'500']];
 const earned=()=>BADGES.filter(b=>{try{return b[3]()}catch(e){return false}}).map(b=>b[0]);
@@ -768,6 +800,7 @@ function home(){
   <p class="sub">10 questions, one from each topic, just like your homework sheet. Do your working on paper.</p>
   ${rankStrip()}
   ${ttPanel()}
+  ${ldPanel()}
   <div class="heat">${LV.map((l,i)=>`<button class="lvl${i==rl?' rec':''}" data-lv="${i}">${i==rl?'<span class="tag">Try this one</span>':''}
     <svg viewBox="0 0 64 64" aria-hidden="true">${Array.from({length:i+1},(_,j)=>`<use href="#chilli" fill="${l.c}" transform="translate(${(j-i/2)*12} ${j%2?4:0}) scale(${i?0.9:1})" transform-origin="32 32"/>`).join('')}</svg>
     <b style="color:${l.c}">${l.n}</b><small>${l.s}</small></button>`).join('')}</div>
@@ -1097,6 +1130,135 @@ function ttGo(a){
   if(a.startsWith('table:'))return ttStart('table',+a.slice(6));
   return ttStart(a);
 }
+/* ---------- long division: D M S B ---------- */
+const LDL=[{n:'Mild',c:'var(--grn)',s:'3 digits ÷ 1 digit, no remainder'},{n:'Medium',c:'var(--org)',s:'Bigger numbers, zeros in the answer and remainders'},{n:'Hot',c:'var(--red)',s:'Dividing by 2-digit numbers'}];
+const LDS=['D','M','S','B'],LDW={D:'Divide',M:'Multiply',S:'Subtract',B:'Bring down'};
+const ldPickD=(lo,hi)=>{const c=[];for(let d=lo;d<=hi;d++){const w=1+Math.round((11-tableProg(d))/2);for(let j=0;j<w;j++)c.push(d)}return pick(c)};
+function ldMake(lv,zero){
+  let d,q,r=0;
+  if(lv==0){d=ldPickD(2,9);q=ri(Math.ceil(100/d),Math.floor(999/d))}
+  else if(lv==1){d=ldPickD(3,9);
+    if(zero){do{q=ri(1,9)*100+ri(1,9)+(coin()?ri(1,9)*1000:0)}while(q*d>9999||q*d<100)}else q=ri(Math.ceil(1000/d),Math.floor(9999/d));
+    if(coin(.6))r=ri(1,d-1)}
+  else{d=pick([11,12,13,14,15,16,18,20,21,24,25]);q=ri(Math.ceil(200/d),coin()?Math.floor(999/d):Math.floor(9999/d));if(coin())r=ri(1,d-1)}
+  let N=q*d+r;if(N>9999){N=q*d;r=0}
+  return ldSteps(N,d);
+}
+function ldSteps(N,d){
+  const s=String(N),L=s.length;let i=0,cur=+s[0];while(cur<d&&i<L-1){i++;cur=cur*10+ +s[i]}
+  const cyc=[];let disp=s.slice(0,i+1);
+  for(;;){const q=Math.floor(cur/d),p=q*d,df=cur-p,c={i,cur,disp,q,p,df,bd:null};cyc.push(c);
+    if(i+1<L){i++;c.bd=s[i];disp=String(df)+s[i];cur=df*10+ +s[i]}else break}
+  return {N,d,s,cyc,q:Math.floor(N/d),r:N%d};
+}
+let LD=null;
+function ldStart(lv){
+  CUR='ldq';R=null;T=null;PRE={b:earned(),k:rankOf(stars()).i};
+  const probs=[ldMake(lv,false),ldMake(lv,lv==1),ldMake(lv,false)];
+  LD={lv,probs,pi:0,ci:0,st:0,inp:'',tries:0,msg:'',help:lv==2,right:0,tot:0,perf:0,miss:0,dmiss:{},by:{D:[0,0],M:[0,0],S:[0,0]},reveal:false};
+  ldDraw();
+}
+const ldP=()=>LD.probs[LD.pi],ldC=()=>ldP().cyc[LD.ci];
+function ldAns(){const c=ldC();return LDS[LD.st]=='D'?c.q:LDS[LD.st]=='M'?c.p:c.df}
+function ldGrid(){
+  const P=ldP(),ds=String(P.d),dl=ds.length,L=P.s.length,cells=[],x=col=>dl+1+col,st=LDS[LD.st],done=LD.st==4;
+  const put=(r,c,t,cls='')=>cells.push({r,c,t,cls});
+  const right=(r,end,str,cls='')=>{for(let j=0;j<str.length;j++)put(r,x(end-str.length+1+j),str[j],cls)};
+  
+  const nextBd=!done&&st=='B'?P.cyc[LD.ci].i+1:-1;
+  P.s.split('').forEach((ch,j)=>put(2,x(j),ch,'dv'+(j==nextBd?' pulse':'')));
+  const lines=[];
+  P.cyc.forEach((c,k)=>{
+    if(k>LD.ci)return;const cur=k==LD.ci,sIdx=cur?LD.st:4;
+    const curRow=k==0?2:2+2*k;
+    if(cur&&!done&&(st=='D'||st=='S')){for(let j=0;j<c.disp.length;j++){const cc=x(c.i-c.disp.length+1+j);const f=cells.find(e=>e.r==curRow&&e.c==cc);if(f)f.cls+=' hl'}}
+    if(sIdx>0)put(1,x(c.i),String(c.q),cur&&!done&&st=='M'?'hl':'');
+    else if(cur&&!done)put(1,x(c.i),LD.inp||'',' act');
+    const pr=3+2*k;
+    if(sIdx>1||(cur&&!done&&st=='M')){const str=sIdx>1?String(c.p):(LD.inp||' ');right(pr,c.i,str,(sIdx>1?'':'act')+(cur&&!done&&st=='S'?' hl':''));
+      const w=Math.max(c.disp.length,str.length);const first=cells.find(e=>e.r==pr&&e.c==x(c.i-str.length+1));if(first)first.cls+=' mn';
+      if(sIdx>1)lines.push({r:pr,c0:x(c.i-w+1),c1:x(c.i)})}
+    const dr=4+2*k;
+    if(sIdx>2||(cur&&!done&&st=='S')){right(dr,c.i,sIdx>2?String(c.df):(LD.inp||' '),sIdx>2?'':'act')}
+    if(sIdx>3&&c.bd!=null)put(dr,x(c.i+1),c.bd,'bdn');
+  });
+  const cols=dl+L+(P.r?String(P.r).length+2:0),rows=Math.max(2,...cells.map(e=>e.r));
+  return `<div class="ldg" style="grid-template-columns:repeat(${cols},var(--cw));grid-template-rows:repeat(${rows},var(--ch))">
+    <i class="ldbr" style="grid-row:2;grid-column:${dl+1}/span ${L}"></i><span class="ldc lddv${!done&&st=='M'?' hl':''}" style="grid-row:2;grid-column:1/span ${dl}">${ds}</span>${done&&P.r?`<span class="ldc rem" style="grid-row:1;grid-column:${x(L)}/span ${String(P.r).length+2}">r ${P.r}</span>`:''}
+    ${lines.map(l=>`<i class="ldln" style="grid-row:${l.r};grid-column:${l.c0}/${l.c1+1}"></i>`).join('')}
+    ${cells.map(e=>e.cls.includes('pulse')?`<button class="ldc ${e.cls}" data-ld="bd" style="grid-row:${e.r};grid-column:${e.c}" aria-label="Bring down ${e.t}">${e.t}</button>`:`<span class="ldc ${e.cls}" style="grid-row:${e.r};grid-column:${e.c}">${e.t==' '?'':e.t}</span>`).join('')}</div>`;
+}
+function ldPrompt(){
+  const P=ldP(),c=ldC(),st=LDS[LD.st];
+  if(LD.st==4)return `<p class="ldpr2">Nothing left to bring down. ${P.r?`<b>${P.r}</b> is left over, so that is the remainder.`:'Nothing is left over, so there is no remainder.'}</p><p class="ldans">${P.N} ÷ ${P.d} = ${P.q}${P.r?` r ${P.r}`:''}</p>`;
+  const t=st=='D'?`How many ${P.d}s fit in <b>${c.cur}</b>?`:st=='M'?`Multiply: <b>${c.q} × ${P.d}</b> = ?`:st=='S'?`Subtract: <b>${c.cur} − ${c.p}</b> = ?`:`Bring down the next digit, <b>${c.bd}</b>. Tap it, or the button.`;
+  return `<p class="ldpr"><span class="ldl">${st}</span>${t}</p>`;
+}
+function ldDraw(){
+  const P=ldP(),st=LD.st,lab=st==4?'':LDS[st],next=LD.pi<LD.probs.length-1;
+  app.innerHTML=`<div class="qtop"><button class="x" data-view="home" aria-label="Stop">×</button><div class="dots">${LD.probs.map((_,j)=>`<i class="${j<LD.pi?'r':j==LD.pi?'cur':''}"></i>`).join('')}</div><span class="lvchip" style="background:${LDL[LD.lv].c}">Long division · ${LDL[LD.lv].n}</span></div>
+  <div class="dmsb">${LDS.map((s,j)=>`<div class="${s==lab?'on':j<st?'past':''}"><b>${s}</b><small>${LDW[s]}</small></div>`).join('')}</div>
+  ${LD.pi==0&&LD.ci==0&&st==0?`<details class="tipbox" open><summary>Remember</summary><p>Work from the left. <b>D</b>ivide: how many times does ${P.d} fit? Write it on top. <b>M</b>ultiply that by ${P.d} and write it underneath. <b>S</b>ubtract. <b>B</b>ring down the next digit, then start again with D. If ${P.d} doesn't fit, write 0 on top.</p></details>`:''}
+  <div class="card ldcard"><p class="ldq">${P.N} ÷ ${P.d}</p>${ldGrid()}</div>
+  <div id="ldfb">${ldPrompt()}${LD.msg?`<div class="fb ${LD.msgok?'r':'w'}" style="margin-top:10px">${LD.msg}</div>`:''}</div>
+  ${st==4?`<button class="btn go" data-ld="${next?'next':'fin'}">${next?'Next division':'See my score'}</button>`:st==3?`<button class="btn go" data-ld="bd">Bring down the ${ldC().bd} ↓</button>`
+   :`<div class="ttpad" id="ldpad">${['1','2','3','4','5','6','7','8','9','⌫','0','ok'].map(k=>`<button data-lk="${k}" class="${k=='ok'?'ok':''}" aria-label="${k=='⌫'?'Delete':k=='ok'?'Check':k}">${k=='ok'?'✓':k}</button>`).join('')}</div>`}
+  ${st<4?`<div class="ldhelp"><button class="btn alt" data-ld="help">${LD.help?'Hide':'Show'} the ${P.d} times table</button>${LD.help?`<div class="tabs" style="margin-top:8px">${Array.from({length:9},(_,j)=>`<span class="tchip">${j+1} × ${P.d} = ${(j+1)*P.d}</span>`).join('')}</div>`:''}</div>`:''}
+  <p class="paper">Copy it onto paper as you go, just like in class.</p>`;
+}
+function ldKey(k){
+  if(!LD||CUR!='ldq'||LD.st>2)return;
+  if(k=='⌫')LD.inp=LD.inp.slice(0,-1);else if(k=='ok'){if(LD.inp!=='')return ldCheck();return}else if(/\d/.test(k)&&LD.inp.length<5)LD.inp+=k;
+  LD.msg='';ldDraw();
+}
+function ldCheck(){
+  const P=ldP(),c=ldC(),st=LDS[LD.st],ans=ldAns(),g=+LD.inp,ok=g===ans;
+  if(LD.tries==0&&!LD.reveal){LD.tot++;LD.by[st][1]++;const mine=S.statsBy[DEV]||(S.statsBy[DEV]={}),v=mine['ld'+st]||(mine['ld'+st]=[0,0]);v[1]++;
+    if(ok){LD.right++;LD.by[st][0]++;v[0]++;if(st=='D')S.starsBy[DEV]=(S.starsBy[DEV]||0)+1}else{LD.miss++;LD.pmiss=true;if(st=='D')LD.dmiss[P.d]=(LD.dmiss[P.d]||0)+1}save();$('#stars').textContent=stars()}
+  if(ok){LD.inp='';LD.tries=0;LD.reveal=false;LD.msg='';LD.st++;
+    if(LD.st==3&&c.bd==null)LD.st=4;
+    if(LD.st==4)ldDone();
+    return ldDraw()}
+  LD.tries++;
+  let h;
+  if(st=='D'){h=g*P.d>c.cur?`${g} × ${P.d} = ${g*P.d}, which is more than ${c.cur}. Try a smaller number.`:`${g} × ${P.d} = ${g*P.d}, and there is still room for another ${P.d} (${c.cur} − ${g*P.d} = ${c.cur-g*P.d}). Try a bigger number.`;
+    if(c.cur<P.d)h=`${P.d} doesn't fit in ${c.cur} at all, so the answer is 0. Write 0 on top.`}
+  else if(st=='M')h=c.q>=2&&P.d>=2&&P.d<=12?`Not quite. ${ttHint(c.q,P.d)}`:`Not quite. ${c.q} lots of ${P.d} is ${c.p}.`;
+  else h=`Not quite. Line up the columns and take ${c.p} away from ${c.cur}.`;
+  if(LD.tries>=2&&!LD.reveal){LD.reveal=true;LD.inp=String(ans);h+=` The answer is <b>${ans}</b>. Tap ✓ to carry on.`}else if(!LD.reveal)LD.inp='';
+  LD.msg=h;LD.msgok=false;ldDraw();
+}
+function ldDone(){if(!LD.pmiss){LD.perf++;S.starsBy[DEV]=(S.starsBy[DEV]||0)+2;save();$('#stars').textContent=stars();LD.msg='Perfect, no mistakes! +2 bonus stars.';LD.msgok=true}LD.pmiss=false}
+function ldBring(){if(!LD||LD.st!=3)return;LD.ci++;LD.st=0;LD.msg='';ldDraw()}
+function ldNext(){LD.pi++;LD.ci=0;LD.st=0;LD.inp='';LD.tries=0;LD.msg='';LD.reveal=false;ldDraw()}
+function ldFinish(){
+  const t=today();if(!S.days.includes(t))S.days.push(t);S.days=S.days.slice(-90);
+  S.rounds.push({id:Date.now().toString(36)+'-'+DEV,at:Date.now(),date:t,mode:'ld',level:LD.lv,topic:null,score:LD.right,total:LD.tot,perf:LD.perf,label:`Long division (${LDL[LD.lv].n})`});S.rounds=S.rounds.slice(-300);save();$('#stars').textContent=stars();
+  CUR='ldres';const nb=earned().filter(x=>!PRE.b.includes(x)),rk=rankOf(stars()),up=rk.i>PRE.k;
+  const wd=Object.entries(LD.dmiss).filter(([d])=>+d<=12).sort((a,b)=>b[1]-a[1])[0];
+  const msg=LD.perf==3?'All three perfect!':LD.right>=LD.tot*.8?'Great dividing!':'Good practice. Each go makes the steps easier.';
+  app.innerHTML=`<div class="res"><p class="sub" style="margin:6px 0">Long division, ${LDL[LD.lv].n}</p><div class="big">${LD.perf}/3</div><p class="sub" style="margin:0">divisions with no mistakes</p><h2 style="font-size:26px;margin:8px 0 0">${msg}</h2></div>
+  ${up?`<div class="rankup">Rank up! You are now a <b>${rk.name}</b>.</div>`:''}
+  ${nb.length?`<div class="newb"><h3>New badge${nb.length>1?'s':''}!</h3><div class="bgrid">${nb.map(id=>badgeCard(id,true)).join('')}</div></div>`:''}
+  <section class="panel" style="margin-top:14px"><h2>Your steps</h2><p>Right first time, out of all the steps.</p>
+  ${['D','M','S'].map(s=>{const [a,b]=LD.by[s],p=b?Math.round(a/b*100):null;return `<div style="margin:10px 0"><div style="display:flex;justify-content:space-between"><b>${s} · ${LDW[s]}</b><span class="pct">${a}/${b}</span></div><div class="bar"><i style="width:${p??0}%;background:${barCol(p)}"></i></div></div>`}).join('')}
+  ${wd?`<p style="color:var(--ink);font-weight:700;margin-top:12px">The ${wd[0]} times table tripped you up in the Divide step. Practising it will make long division quicker.</p><button class="btn alt" data-tt="learn:${wd[0]}">Learn the ×${wd[0]} table</button>`:''}</section>
+  <div class="links" style="justify-content:center"><button class="btn" data-ld="go:${LD.lv}">Play again</button>${LD.lv<2&&LD.perf>=2?`<button class="btn" data-ld="go:${LD.lv+1}">Try ${LDL[LD.lv+1].n}</button>`:''}<button class="btn alt" data-view="home">Home</button></div>`;
+  if(LD.perf==3||nb.length||up)confetti();
+}
+function ldPanel(){const bs=[0,1,2].map(l=>S.rounds.filter(r=>r.mode=='ld'&&r.level==l).reduce((m,r)=>Math.max(m,r.perf||0),0));
+  return `<section class="panel ldp"><div class="dmsb sm">${LDS.map(s=>`<div><b>${s}</b><small>${LDW[s]}</small></div>`).join('')}</div><h2 style="margin-top:10px">Long division</h2><p>Just like on paper: Divide, Multiply, Subtract, Bring down. Three divisions a round.</p>
+  ${LDL.map((l,i)=>`<button class="row" data-ld="go:${i}"><span class="lesson-ico" style="background:${l.c}">${'÷'.repeat(i+1)}</span><span class="nm">${l.n}<div class="note" style="margin:0;font-weight:500">${l.s}</div></span><span class="pct">${bs[i]?'Best '+bs[i]+'/3':''}</span></button>`).join('')}</section>`}
+function ldGo(a){
+  if(a.startsWith('go:'))return ldStart(+a.slice(3));
+  if(a=='bd')return ldBring();
+  if(a=='next')return ldNext();
+  if(a=='fin')return ldFinish();
+  if(a=='help'){LD.help=!LD.help;return ldDraw()}
+}
+document.addEventListener('keydown',e=>{if(CUR!='ldq'||!LD)return;
+  if(/^\d$/.test(e.key)){ldKey(e.key);return}if(e.key=='Backspace'){e.preventDefault();ldKey('⌫');return}
+  if(e.key=='Enter'){e.preventDefault();if(LD.st==3)ldBring();else if(LD.st==4)(LD.pi<LD.probs.length-1?ldNext():ldFinish());else ldKey('ok')}});
 document.addEventListener('keydown',e=>{if(CUR!='ttq'||!T)return;
   if(/^\d$/.test(e.key)){ttKey(e.key);return}if(e.key=='Backspace'){e.preventDefault();ttKey('⌫');return}if(e.key=='Enter'){e.preventDefault();T.wait?ttNext():ttKey('ok')}});
 
@@ -1200,6 +1362,8 @@ document.addEventListener('click',e=>{
   if(b.id=='sstop'){if(b.dataset.sure){unsub&&unsub();unsub=null;lsSet(FK,null);SY.st='off';return drawSync()}b.dataset.sure=1;b.textContent='Tap again to stop syncing';return}
   if(b.dataset.tt!=null)return ttGo(b.dataset.tt);
   if(b.dataset.tk)return ttKey(b.dataset.tk);
+  if(b.dataset.ld!=null)return ldGo(b.dataset.ld);
+  if(b.dataset.lk)return ldKey(b.dataset.lk);
   if(!R)return;
   if(b.dataset.k)return key(b.dataset.k);
   if(b.dataset.f!=null){R.fa=+b.dataset.f;return drawInp()}
@@ -1215,7 +1379,7 @@ document.addEventListener('keydown',e=>{if(!R||!$('#go'))return;const q=R.qs[R.i
   if(e.key=='Enter'){e.preventDefault();$('#go').click();return}
   if(q.type!='num'&&q.type!='frac'&&q.type!='fracrange')return;
   const m={Backspace:'⌫','-':'−','.':'.','/':'⇅'};if(/^\d$/.test(e.key))key(e.key);else if(m[e.key]){e.preventDefault();key(q.type!='num'&&m[e.key]=='.'?'':m[e.key])}});
-window.__tt=()=>T&&T.qs[T.i]?{text:T.qs[T.i].text,ans:T.qs[T.i].ans,op:T.qs[T.i].op,i:T.i,n:T.qs.length,wait:!!T.wait}:null;window.__ttStat=ttStat;window.__G=G;window.__WBS=WBS;window.__cur=()=>R&&R.qs[R.i]?JSON.parse(JSON.stringify(R.qs[R.i])):null;window.__SETS=SETS;window.__merge=merge;window.__canon=canon;
+window.__ld=()=>LD&&CUR=='ldq'?{st:LD.st,ans:LD.st<3?ldAns():null,pi:LD.pi,N:ldP().N,d:ldP().d}:null;window.__tt=()=>T&&T.qs[T.i]?{text:T.qs[T.i].text,ans:T.qs[T.i].ans,op:T.qs[T.i].op,i:T.i,n:T.qs.length,wait:!!T.wait}:null;window.__ttStat=ttStat;window.__G=G;window.__WBS=WBS;window.__cur=()=>R&&R.qs[R.i]?JSON.parse(JSON.stringify(R.qs[R.i])):null;window.__SETS=SETS;window.__merge=merge;window.__canon=canon;
 home();
 fetch('extra-sets.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&addSets(j.sets))refresh()}).catch(()=>{});
 if(lsGet(FK))syncStart();
